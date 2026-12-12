@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meia-entrada estudante</title>
+<meta name="claude:search" content="Página de vendas de afiliado da carteirinha de estudante Digital por R$ 39,90 e Física + Digital por R$ 65,90, com vídeo explicativo no topo, foto do produto, conta de economia com meia-entrada, passo a passo do pedido, quem pode pedir, onde vale e perguntas frequentes. Visual noturno de cinema com amarelo-ingresso e mascote de ingresso. Landing page, página de vendas, VSL.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="description" content="Carteirinha de estudante Digital por R$ 39,90 ou Física + Digital por R$ 65,90. Meia-entrada em cinema, shows, teatro e estádios, válida até 31/03/2027.">
+<meta property="og:title" content="Carteirinha de estudante a partir de R$ 39,90">
+<meta property="og:description" content="Meia-entrada em cinema, shows, teatro e estádios. Pedido pelo celular, válida até 31/03/2027.">
+<meta property="og:image" content="poster.jpg">
+<!-- VERIFICAÇÃO DE DOMÍNIO DA META: cole aqui a meta tag que o Business Manager mostrar, por exemplo:
+<meta name="facebook-domain-verification" content="CODIGO_DA_META" /> -->
+<!-- META PIXEL: use "localizar e substituir" e troque o texto de exemplo pelo ID do seu Pixel. Ele aparece 2 vezes neste arquivo (aqui embaixo e logo depois do <body>). -->
+<script>
+window.PIXEL_ID='2120257578689883';
+(function(){var id=window.PIXEL_ID;if(!/^\d{8,20}$/.test(id))return;
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init',id);fbq('track','PageView');
+fbq('track','ViewContent',{content_name:'Carteirinha de estudante',content_type:'product',content_ids:['O7BF2F445','O2B4D11CF'],value:39.90,currency:'BRL'});
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: direto, de amigo para estudante, sem exagero e sem pressão falsa
+   IDEA: a página se comporta como um ingresso de cinema, com picote e preço riscado
+   PICTURE: a VSL em moldura de celular no topo, com o mascote ingresso ao lado
+   COLOUR and TYPE: azul-noite do cinema, amarelo-ingresso, vermelho só no preço cheio, verde só no aprovado; Anton nos títulos, Inter no texto
+   LAYOUT: coluna central, bandas de largura total, botão amarelo repetido em 4 pontos e barra fixa no celular */
+:root{color-scheme:dark;--bg:#070b18;--bg2:#0d1328;--card:#121a33;--line:rgba(255,255,255,.12);--ink:#f3f4fa;--mut:#aab0c8;--y:#FFC83D;--y2:#FFB020;--r:#ff4d4d;--g:#33d17a;--paper:#fff6dc}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.5px;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,7vw,64px)}
+h2{font-size:clamp(32px,5vw,48px)}
+h3{font-size:20px;margin:0 0 6px}
+p{margin:0}
+a{color:inherit}
+.w{max-width:1080px;margin:0 auto}
+.band{padding:clamp(44px,7vw,88px) max(5vw,18px)}
+.alt{background:var(--bg2)}
+.y{color:var(--y)}
+.lead{color:var(--mut);font-size:18px;max-width:640px}
+.c{text-align:center}.c .lead{margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:64px;padding:0 34px;border-radius:999px;background:linear-gradient(180deg,#FFD65A,var(--y2));color:#111;font:400 26px/1 Anton,Impact,sans-serif;letter-spacing:1px;text-decoration:none;box-shadow:0 0 40px rgba(255,200,61,.35);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--mut);font-size:14px;margin-top:16px}
+.trust span::before{content:"✓ ";color:var(--g);font-weight:800}
+/* hero */
+.hero{background:radial-gradient(ellipse 60% 80% at 70% 0,rgba(255,200,61,.16),transparent 70%),radial-gradient(ellipse 80% 60% at 30% 100%,rgba(40,70,170,.3),transparent 70%),var(--bg);padding-top:28px}
+.top{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;color:var(--mut)}
+.top svg{width:40px;height:40px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center;margin-top:28px}
+.hgrid .lead{margin:18px 0 26px}
+.phone{position:relative;width:min(100%,360px);margin:0 auto;border-radius:44px;border:6px solid var(--y);background:#000;box-shadow:0 0 60px rgba(255,200,61,.25),0 30px 80px rgba(0,0,0,.6);overflow:hidden;aspect-ratio:9/16}
+.phone video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.vnote{color:var(--mut);font-size:13px;text-align:center;margin-top:10px}
+@media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}.hgrid .txt{order:0}.hgrid .vid{order:1}.hgrid .cta{order:2}.phone{width:min(100%,330px)}}
+.som{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 22px;border:0;border-radius:22px;background:rgba(255,200,61,.95);color:#111;font:500 15px/1.25 Inter,sans-serif;text-align:center;cursor:pointer;box-shadow:0 0 0 0 rgba(255,200,61,.6);animation:pulse 1.6s infinite;min-width:180px}
+.som b{font:400 24px Anton,sans-serif;letter-spacing:.5px}
+.som svg{width:40px;height:40px}
+.som:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.som.off{display:none}
+@keyframes pulse{70%{box-shadow:0 0 0 18px rgba(255,200,61,0)}100%{box-shadow:0 0 0 0 rgba(255,200,61,0)}}
+@media(prefers-reduced-motion:reduce){.som{animation:none}}
+/* tickets */
+.tix{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:34px}
+.tk{position:relative;background:var(--paper);color:#111;border-radius:20px;padding:20px 18px 18px;text-align:center}
+.tk::before,.tk::after{content:"";position:absolute;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:var(--bg2)}
+.tk::before{left:-13px}.tk::after{right:-13px}
+.tk svg{width:44px;height:44px}
+.tk b{display:block;font-size:16px;margin-top:6px}
+.tk s{display:block;color:var(--r);font:400 26px Anton,sans-serif;text-decoration-thickness:3px;margin-top:6px}
+.tk em{display:block;font:400 46px/1 Anton,sans-serif;font-style:normal;color:#111;white-space:nowrap}
+.small{color:var(--mut);font-size:13px;margin-top:14px}
+@media(max-width:700px){.tix{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* conta */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:30px;align-items:stretch}
+.box{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px}
+.rows div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.rows div:last-child{border:0}
+.rows span:last-child{white-space:nowrap;font-weight:800}
+.tot{display:flex;flex-direction:column;justify-content:center;text-align:center;background:linear-gradient(180deg,rgba(255,200,61,.12),rgba(255,200,61,.03));border-color:rgba(255,200,61,.5)}
+.tot .n{font:400 clamp(56px,10vw,88px)/1 Anton,sans-serif;color:var(--y);white-space:nowrap}
+.tot .vs{margin-top:12px;color:var(--mut)}
+.tot .vs b{color:var(--ink);white-space:nowrap}
+@media(max-width:700px){.calc{grid-template-columns:minmax(0,1fr)}}
+/* passos */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px}
+.step .k{display:inline-block;background:var(--y);color:#111;font:400 18px Anton,sans-serif;letter-spacing:1px;padding:6px 14px;border-radius:10px;margin-bottom:14px}
+.step p{color:var(--mut)}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+/* recebe */
+.get{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:center}
+.list{list-style:none;padding:0;margin:20px 0 28px;display:grid;gap:12px}
+.list li{display:flex;gap:12px;align-items:flex-start}
+.list li::before{content:"";flex:none;width:24px;height:24px;margin-top:2px;border-radius:50%;background:var(--g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' stroke='%230b1024' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.price{font:400 64px/1 Anton,sans-serif;color:var(--y);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.price small{font:500 16px Inter,sans-serif;color:var(--mut)}
+@media(max-width:760px){.get{grid-template-columns:minmax(0,1fr)}.shot{max-width:340px}}
+/* quem / onde */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:30px}
+.ok{border-color:rgba(51,209,122,.5)}.no{border-color:rgba(255,77,77,.45)}
+.box ul{margin:10px 0 0;padding-left:20px;color:var(--mut)}.box li{margin:6px 0}
+.tag{display:inline-block;font-weight:800;font-size:14px;padding:4px 12px;border-radius:999px}
+.tag.g{background:rgba(51,209,122,.15);color:var(--g)}.tag.r{background:rgba(255,77,77,.15);color:var(--r)}
+.docs{margin-top:18px}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+/* confiança */
+.trustg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}
+.trustg .box{padding:22px}.trustg p{color:var(--mut);font-size:15px}
+@media(max-width:860px){.trustg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.trustg{grid-template-columns:minmax(0,1fr)}}
+/* faq */
+.faq{max-width:760px;margin:30px auto 0}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font-weight:700;font-size:18px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--y);font:400 28px/1 Anton,sans-serif}
+details[open] summary::after{content:"–"}
+summary:focus-visible{outline:2px solid var(--y);outline-offset:4px}
+details p{color:var(--mut);padding:0 0 20px}
+/* fim */
+.end{background:radial-gradient(ellipse 70% 90% at 50% 0,rgba(255,200,61,.18),transparent 70%),var(--bg)}
+.mascot{width:110px;height:110px;margin:0 auto 18px;display:block}
+footer{padding:30px max(5vw,18px) 110px;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+footer p+p{margin-top:8px}
+.shot{display:block;width:100%;max-width:440px;height:auto;margin:0 auto;filter:drop-shadow(0 30px 60px rgba(0,0,0,.55))}
+.shot-cap{color:var(--mut);font-size:13px;text-align:center;margin-top:8px}
+.prose{max-width:720px;margin-top:22px;display:grid;gap:14px;color:var(--mut)}
+.prose b{color:var(--ink)}
+.no-p{color:var(--mut);margin-top:10px}
+@media(max-width:420px){.btn{font-size:21px;padding:0 20px;white-space:nowrap;width:100%}}
+.plans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:30px;align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;background:var(--card);border:2px solid var(--line);border-radius:28px;padding:26px}
+.plan.rec{border-color:var(--y);box-shadow:0 0 50px rgba(255,200,61,.18)}
+.plan img{display:block;height:230px;width:auto;max-width:100%;margin:6px auto 14px;object-fit:contain;filter:drop-shadow(0 20px 40px rgba(0,0,0,.5))}
+.plan h3{font:400 30px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0}
+.pp{font:400 60px/1 Anton,Impact,sans-serif;color:var(--y);margin-top:10px;white-space:nowrap}
+.pi{color:var(--mut);font-size:15px;margin-top:6px}
+.plan .list{margin:18px 0 24px;flex:1}
+.plan .btn{width:100%}
+.ptag{position:absolute;top:-14px;left:24px;background:var(--y);color:#111;font-weight:800;font-size:13px;padding:5px 12px;border-radius:999px}
+.ptag.alt2{background:#1c2a55;color:var(--ink);border:1px solid var(--line)}
+.list li.no{color:var(--mut)}
+.list li.no::before{background:#2a3560 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 12h10' stroke='%23aab0c8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.btn.ghost{background:transparent;color:var(--y);border:3px solid var(--y);box-shadow:none}
+@media(max-width:760px){.plans{grid-template-columns:minmax(0,1fr)}.plan img{height:200px}}
+/* barra fixa */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;align-items:center;gap:14px;justify-content:center;padding:12px max(4vw,14px) calc(12px + env(safe-area-inset-bottom));background:rgba(7,11,24,.94);border-top:1px solid var(--line);backdrop-filter:blur(8px);transform:translateY(110%);transition:transform .25s}
+.bar.on{transform:none}
+.bar .p{font:400 22px Anton,sans-serif;color:var(--y);white-space:nowrap}
+.bar .btn{min-height:52px;font-size:20px;padding:0 22px;width:auto}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.bar{transition:none}}
+.cmp{max-width:760px;margin:34px auto 0;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--card)}
+.cr{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--line)}
+.cr span{padding:13px 12px;font-size:15px;text-align:center}.cr span:first-child{text-align:left;color:var(--mut)}
+.cr .hl{background:rgba(255,200,61,.09);font-weight:700}.cr .x{color:var(--r)}
+.ch{border-top:0}.ch span{font:400 18px Anton,sans-serif;letter-spacing:.5px;color:var(--ink)}.ch .hl{color:var(--y)}
+.cf b{display:block;color:var(--y);font:400 26px Anton,sans-serif}.cf small{color:var(--mut);font-weight:500}
+@media(max-width:480px){.cr span{font-size:13px;padding:11px 8px}}
+/* pop-up de upgrade */
+.up{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(3,6,15,.78)}
+.up.on{display:flex}
+.up .card{position:relative;max-width:440px;width:100%;background:#101935;border:2px solid var(--y);border-radius:18px;padding:40px 22px 20px;text-align:center}
+.up .x{position:absolute;top:8px;right:10px;width:40px;height:40px;border:0;background:none;color:var(--mut);font-size:28px;cursor:pointer}
+.up h3{font:400 28px/1.1 Anton,sans-serif;margin:0 0 8px}
+.up .pr{margin:10px 0 4px;color:var(--mut)}.up .pr b{display:block;font:400 40px Anton,sans-serif;color:var(--y)}
+.up ul{text-align:left;margin:14px 0 18px}
+.ld form{text-align:left;margin-top:14px}
+.ld label{display:block;font-weight:700;margin-bottom:6px}
+.ld input[type=email],.ld input[type=tel],.ld input[type=text]{width:100%;box-sizing:border-box;min-height:52px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#070b18;color:var(--ink);font:17px Inter,system-ui,sans-serif}
+.ld input:not([type=checkbox]):focus{outline:2px solid var(--y);outline-offset:1px}
+.ld .ok{display:flex;gap:10px;align-items:flex-start;margin:12px 0 16px;color:var(--mut);font-size:14px;font-weight:400}
+.ld .ok input{flex:none;width:20px;height:20px;margin-top:2px;accent-color:var(--y)}
+.ld .er{color:var(--r);font-size:14px;margin-top:6px;min-height:20px}
+.ld .btn{width:100%;font-size:21px;padding:8px 16px;white-space:normal;text-align:center;line-height:1.1}
+.ld .seg{color:var(--mut);font-size:13px;text-align:center;margin-top:10px}
+.rz{display:flex;gap:10px;max-width:560px;margin:22px auto 0;flex-wrap:wrap}
+.rz input{flex:1 1 240px;min-height:60px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#070b18;color:var(--ink);font:17px Inter,system-ui,sans-serif}
+.rz input:focus{outline:2px solid var(--y);outline-offset:2px}
+.rz .btn{flex:1 1 200px;min-height:60px;font-size:22px;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.up .no-up{display:block;margin-top:14px;color:var(--mut);text-decoration:underline;font-size:16px;min-height:44px;line-height:44px}
+@media(prefers-reduced-motion:reduce){.up{transition:none}}
+</style>
+</head>
+<body>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2120257578689883&ev=PageView&noscript=1"></noscript>
+
+<header class="band hero">
+ <div class="w">
+  <div class="top"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M30 50h140a12 12 0 0 1 12 12v26a14 14 0 0 0 0 28v26a12 12 0 0 1-12 12H30a12 12 0 0 1-12-12v-26a14 14 0 0 0 0-28V62a12 12 0 0 1 12-12z" fill="#FFC83D"/><ellipse cx="70" cy="92" rx="11" ry="14" fill="#111"/><ellipse cx="108" cy="92" rx="11" ry="14" fill="#111"/><path d="M66 120 Q89 146 112 120" stroke="#111" stroke-width="7" fill="none" stroke-linecap="round"/></svg>Meia-entrada estudante</div>
+  <div class="hgrid">
+   <div class="txt">
+    <h1>Carteirinha de estudante por R$ 39,90</h1>
+    <p class="lead">A carteirinha digital fica no app do seu celular e costuma ficar pronta no mesmo dia. Com ela, o ingresso de cinema de R$ 40 sai por R$ 20.</p>
+    <div class="cta">
+     <a class="btn" href="#planos">QUERO A MINHA POR R$ 39,90</a>
+     <p class="small">Digital por R$ 39,90, à vista ou em até 7x. Válida até 31/03/2027. Garantia de 7 dias.</p>
+    </div>
+   </div>
+   <div class="vid">
+    <div class="phone"><video id="vsl" src="vsl.mp4" poster="poster.jpg" autoplay muted playsinline loop preload="auto" aria-label="Vídeo de 47 segundos: como fazer a carteirinha pelo celular"></video><button class="som" id="som" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#111"/><path d="M16 9l5 6M21 9l-5 6" stroke="#111" stroke-width="2.4" stroke-linecap="round"/></svg>Seu vídeo já começou<br><b>Toque para ouvir</b></button></div>
+    <p class="vnote">Vídeo de 47 segundos.</p>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section class="band alt">
+ <div class="w c">
+  <h2>Quanto custa cada ingresso com a meia</h2>
+  <div class="tix" id="tix"></div>
+  <p class="small">Preços de exemplo. A meia-entrada é metade do valor cobrado do público geral.</p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="w">
+  <h2>Em quanto tempo ela se paga</h2>
+  <p class="lead" style="margin-top:14px">Um show de R$ 120 com meia devolve R$ 60, mais do que custa a carteirinha. Dois cinemas de R$ 40 e ela já se pagou.</p>
+  <div class="calc">
+   <div class="box rows" id="rows"></div>
+   <div class="box tot"><div>Se você usar o ano todo</div><div class="n">R$ 330</div><p class="vs">de economia. A carteirinha custa <b>R$ 39,90</b>, paga uma vez.</p></div>
+  </div>
+  <p class="small">Conta de exemplo: um cinema de R$ 40 por mês, um show de R$ 120 e um jogo de R$ 60.</p>
+ </div>
+</section>
+
+<section class="band alt" id="passos">
+ <div class="w">
+  <h2>Como fazer o pedido</h2>
+  <div class="steps">
+   <div class="step"><span class="k">PASSO 1</span><h3>Escolha e pague</h3><p>No Pix ou no cartão. Se quiser o cartão físico em casa, dá para levar junto antes de pagar.</p></div>
+   <div class="step"><span class="k">PASSO 2</span><h3>Mande os documentos</h3><p>Pelo celular mesmo: foto de rosto, RG ou CNH, CPF e comprovante de matrícula. A resposta chega por e-mail em até 24 horas.</p></div>
+   <div class="step"><span class="k">PASSO 3</span><h3>Receba</h3><p>A digital aparece no app, quase sempre no mesmo dia se você mandou tudo em horário comercial. Se você escolheu a Física + Digital, o cartão chega pelo correio em até 30 dias úteis, sem custo de frete.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="planos">
+ <div class="w">
+  <h2 class="c">Peça a sua carteirinha</h2>
+  <p class="lead c" style="margin:14px auto 0">As duas dão o mesmo direito à meia-entrada até 31/03/2027. A diferença é o que acontece quando o celular falha.</p>
+  <div class="plans">
+   <div class="plan">
+    <span class="ptag alt2">Só a digital</span>
+    <img src="digital.webp" width="506" height="1024" alt="Carteirinha digital no app DNE FESN, no celular">
+    <h3>Digital</h3>
+    <div class="pp">R$ 39,90</div>
+    <p class="pi">à vista, ou em até 7x de R$ 6,52 no cartão</p>
+    <ul class="list">
+     <li>Fica no app DNE FESN, no seu celular</li>
+     <li>Costuma sair no mesmo dia, se você mandar os documentos em horário comercial</li>
+     <li class="no">Não inclui o cartão físico</li>
+     <li>Pix ou cartão</li>
+    </ul>
+    <a class="btn ghost" href="#upgrade" data-upgrade>QUERO SÓ A DIGITAL</a>
+   </div>
+   <div class="plan rec">
+    <span class="ptag">A escolha mais inteligente</span>
+    <img src="carteirinha.webp" width="895" height="1024" alt="Carteirinha digital no celular e cartão físico da FESN">
+    <h3>Física + Digital</h3>
+    <p class="pi"><b>Só R$ 26 a mais</b> para ter também o cartão na carteira</p>
+    <div class="pp">R$ 65,90</div>
+    <p class="pi">à vista, ou em até 12x de R$ 6,81 no cartão</p>
+    <ul class="list">
+     <li>Cartão físico na sua casa, com frete grátis, em até 30 dias úteis</li>
+     <li>A versão digital no app vem junto, sem pagar a mais</li>
+     <li>Serve mesmo quando o celular está sem bateria</li>
+     <li>Pix, boleto ou cartão</li>
+    </ul>
+    <a class="btn" href="https://payment.ticto.app/O7BF2F445?pid=AF75C54174" target="_blank" rel="noopener" data-id="O7BF2F445" data-v="65.90" data-n="Física + Digital">QUERO A FÍSICA + DIGITAL</a>
+   </div>
+  </div>
+  <div class="cmp" role="table" aria-label="Comparação entre Digital e Física + Digital">
+   <div class="cr ch" role="row"><span role="columnheader"></span><span role="columnheader">Digital</span><span role="columnheader" class="hl">Física + Digital</span></div>
+   <div class="cr" role="row"><span role="rowheader">Meia-entrada em todo o Brasil</span><span>✓</span><span class="hl">✓</span></div>
+   <div class="cr" role="row"><span role="rowheader">Carteirinha no app do celular</span><span>✓</span><span class="hl">✓</span></div>
+   <div class="cr" role="row"><span role="rowheader">Funciona com o celular sem bateria</span><span class="x">✗</span><span class="hl">✓</span></div>
+   <div class="cr" role="row"><span role="rowheader">Cartão na carteira, entregue em casa</span><span class="x">✗</span><span class="hl">✓ frete grátis</span></div>
+   <div class="cr" role="row"><span role="rowheader">Formas de pagamento</span><span>Pix ou cartão</span><span class="hl">Pix, cartão ou boleto</span></div>
+   <div class="cr" role="row"><span role="rowheader">Parcelamento</span><span>até 7x</span><span class="hl">até 12x de R$ 6,81</span></div>
+   <div class="cr cf" role="row"><span role="rowheader">Preço</span><span>R$ 39,90</span><span class="hl"><b>R$ 65,90</b><small>só R$ 26 a mais</small></span></div>
+  </div>
+  <p class="small c">Imagens de exemplo divulgadas pela FESN. Os dados são fictícios.</p>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="w">
+  <h2>Quem pode pedir</h2>
+  <div class="two">
+   <div class="box ok"><span class="tag g">Pode pedir</span><ul><li>Quem está no ensino fundamental, médio ou técnico</li><li>Quem faz faculdade, pós, mestrado ou doutorado</li><li>Alunos de EAD, desde que tenham matrícula ativa</li></ul></div>
+   <div class="box no"><span class="tag r">Não entra</span><p class="no-p">Cursos livres, como idiomas e informática, e cursinhos preparatórios não dão direito à meia-entrada.</p></div>
+  </div>
+  <div class="box docs"><h3>Documentos que você vai enviar</h3><ul><li>Comprovante de matrícula deste ano</li><li>RG ou CNH</li><li>CPF</li><li>Uma foto de rosto, sem boné, chapéu ou óculos escuros</li></ul></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="w">
+  <h2>Onde a carteirinha vale</h2>
+  <div class="two">
+   <div class="box ok"><span class="tag g">Vale</span><ul><li>Cinema</li><li>Shows</li><li>Teatro</li><li>Estádios</li><li>Eventos culturais, em todo o Brasil</li></ul></div>
+   <div class="box no"><span class="tag r">Não vale</span><p class="no-p">Ônibus, metrô e transporte público. Cada cidade tem regra e cartão próprios para isso.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="w">
+  <h2>Quem emite e como conferir</h2>
+  <div class="prose">
+   <p>Quem emite a carteirinha é a <b>FESN, Federação dos Estudantes Nacional</b> (CNPJ 02.538.407/0001-00). O direito à meia vem da Lei federal 12.933/2013.</p>
+   <p>Para conferir uma carteirinha, qualquer pessoa pode digitar o código em validade.fesn.org.br. O pagamento passa pela Ticto, e você tem 7 dias para pedir o dinheiro de volta.</p>
+  </div>
+  <p style="margin-top:30px"><a class="btn" href="#planos">QUERO A MINHA POR R$ 39,90</a></p>
+ </div>
+</section>
+
+<section class="band" id="faq">
+ <div class="w">
+  <h2 class="c">Perguntas frequentes</h2>
+  <div class="faq" id="faqs"></div>
+ </div>
+</section>
+
+<section class="band alt" id="resumo">
+ <div class="w c">
+  <h2>Ainda decidindo?</h2>
+  <p class="lead" style="margin:14px auto 0">Receba no e-mail um resumo com preços, prazos e documentos, para ler com calma.</p>
+  <form class="rz" id="rz" novalidate>
+   <label for="rz-e" class="sr">Seu e-mail</label>
+   <input id="rz-e" type="email" autocomplete="email" inputmode="email" placeholder="Seu melhor e-mail" aria-describedby="rz-m" required>
+   <button class="btn" type="submit">RECEBER O RESUMO</button>
+  </form>
+  <p class="small" id="rz-m" aria-live="polite">Mandamos o resumo e mais 2 e-mails curtos. Você sai da lista quando quiser.</p>
+ </div>
+</section>
+
+<section class="band end c">
+ <div class="w">
+  <svg class="mascot" viewBox="0 0 200 200" aria-hidden="true"><path d="M30 50h140a12 12 0 0 1 12 12v26a14 14 0 0 0 0 28v26a12 12 0 0 1-12 12H30a12 12 0 0 1-12-12v-26a14 14 0 0 0 0-28V62a12 12 0 0 1 12-12z" fill="#FFC83D"/><line x1="140" y1="58" x2="140" y2="146" stroke="#c7951a" stroke-width="4" stroke-dasharray="8 8"/><ellipse cx="70" cy="92" rx="11" ry="14" fill="#111"/><ellipse cx="108" cy="92" rx="11" ry="14" fill="#111"/><path d="M66 120 Q89 146 112 120" stroke="#111" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
+  <h2>Peça a sua carteirinha</h2>
+  <p class="lead" style="margin:16px auto 28px">Digital por R$ 39,90, válida até 31/03/2027. Se desistir em até 7 dias, o dinheiro volta.</p>
+  <a class="btn" href="#planos">QUERO A MINHA POR R$ 39,90</a>
+ </div>
+</section>
+
+<footer>
+ <div class="w">
+  <p>Página de divulgação independente. A carteirinha é emitida pela FESN e a compra é feita no checkout da Ticto.</p>
+  <p><a href="privacidade.html">Política de privacidade</a></p>
+  <p>Exige comprovante de matrícula, RG ou CNH e foto. Não vale em ônibus e transporte público. Válida até 31/03/2027. Preços de ingresso são exemplos.</p>
+ </div>
+</footer>
+
+<div class="bar" id="bar" aria-hidden="true"><span class="p">R$ 39,90</span><a class="btn" href="#planos" tabindex="-1">QUERO A MINHA</a></div>
+
+<div class="up" id="upgrade" role="dialog" aria-modal="true" aria-labelledby="up-t" hidden>
+ <div class="card">
+  <button class="x" type="button" aria-label="Fechar" data-fecha>&times;</button>
+  <h3 id="up-t">Leve também o cartão físico</h3>
+  <p>Por <b>só R$ 26 a mais</b>, você recebe o cartão em casa e continua com a digital no app.</p>
+  <p class="pr">Física + Digital<b>R$ 65,90</b>ou até 12x de R$ 6,81</p>
+  <ul class="list">
+   <li>Cartão na sua casa, com frete grátis</li>
+   <li>Serve mesmo com o celular sem bateria</li>
+   <li>A digital vem junto, sem pagar a mais</li>
+  </ul>
+  <a class="btn" href="https://payment.ticto.app/O7BF2F445?pid=AF75C54174" target="_blank" rel="noopener" data-id="O7BF2F445" data-v="65.90" data-n="Física + Digital" data-up="aceitou">QUERO A FÍSICA + DIGITAL</a>
+  <a class="no-up" href="https://payment.ticto.app/O2B4D11CF?pid=AF4D83E725" target="_blank" rel="noopener" data-id="O2B4D11CF" data-v="39.90" data-n="Digital" data-up="recusou">Não, quero só a Digital por R$ 39,90</a>
+ </div>
+</div>
+
+<div class="up ld" id="lead" role="dialog" aria-modal="true" aria-labelledby="ld-t" hidden>
+ <div class="card">
+  <button class="x" type="button" aria-label="Fechar" data-fecha>&times;</button>
+  <h3 id="ld-t">Para onde mandamos seu pedido?</h3>
+  <p>Deixe seu e-mail. Mandamos o passo a passo do pedido e, se algo der errado no pagamento, a gente te ajuda a terminar.</p>
+  <form novalidate>
+   <label for="ld-c">Seu e-mail</label>
+   <input id="ld-c" type="email" autocomplete="email" inputmode="email" placeholder="voce@email.com" aria-describedby="ld-e" required>
+   <div class="er" id="ld-e" aria-live="polite"></div>
+   <label class="ok"><input type="checkbox" id="ld-ok">Quero receber aviso quando a carteirinha estiver perto de vencer e ofertas para estudantes. Posso sair quando quiser.</label>
+   <button class="btn" type="submit">IR PARA O PAGAMENTO</button>
+   <p class="seg">Você sai da lista quando quiser. Veja a <a href="privacidade.html" target="_blank" rel="noopener">política de privacidade</a>.</p>
+  </form>
+ </div>
+</div>
+
+<script>
+// pede o e-mail antes de abrir o checkout (uma vez por pessoa)
+{
+const WORKER='https://painel-metricas.luxuryvalut-corp.workers.dev';
+const md=document.getElementById('lead'),fm=md.querySelector('form'),inp=md.querySelector('#ld-c'),er=md.querySelector('#ld-e');
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){}};
+let alvo=null,passa=false,volta=null;
+const valido=v=>{v=v.trim().toLowerCase();return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(v)?v:null;};
+const trap=e=>{if(e.key==='Escape')fecha();if(e.key==='Tab'){const f=[...md.querySelectorAll('a,button,input')],p=f[0],u=f[f.length-1];if(e.shiftKey&&document.activeElement===p){e.preventDefault();u.focus();}else if(!e.shiftKey&&document.activeElement===u){e.preventDefault();p.focus();}}};
+const abre=a=>{alvo=a;volta=document.activeElement;er.textContent='';inp.removeAttribute('aria-invalid');md.hidden=false;md.classList.add('on');setTimeout(()=>inp.focus(),30);document.addEventListener('keydown',trap);};
+const fecha=()=>{md.classList.remove('on');md.hidden=true;document.removeEventListener('keydown',trap);if(volta&&volta.focus)volta.focus();};
+document.addEventListener('click',e=>{
+ const a=e.target.closest&&e.target.closest('a[href*="payment.ticto.app"]');
+ if(!a||passa||ls('pm_lead'))return;
+ e.preventDefault();e.stopImmediatePropagation();abre(a);
+},true);
+inp.addEventListener('input',()=>{if(er.textContent&&valido(inp.value)){er.textContent='';inp.removeAttribute('aria-invalid');}});
+inp.addEventListener('blur',()=>{if(inp.value.trim()&&!valido(inp.value)){er.textContent='Confira o e-mail. Exemplo: voce@email.com';inp.setAttribute('aria-invalid','true');}});
+
+fm.addEventListener('submit',e=>{
+ e.preventDefault();const c=valido(inp.value);
+ if(!c){er.textContent=inp.value.trim()?'Confira o e-mail. Exemplo: voce@email.com':'Digite seu e-mail para continuar.';inp.setAttribute('aria-invalid','true');inp.focus();return;}
+ let u={};try{u=JSON.parse(ls('pm_utm')||'{}');}catch(x){}
+ const qs=new URLSearchParams(location.search);['utm_source','utm_campaign','utm_content'].forEach(k=>{if(qs.get(k))u[k]=qs.get(k);});
+ const corpo=JSON.stringify({email:c,origem:'pre_checkout',ok:md.querySelector('#ld-ok').checked,s:ls('pm_sid'),plano:alvo&&alvo.dataset.id==='O7BF2F445'?'fisica':'digital',u});
+ try{if(!(navigator.sendBeacon&&navigator.sendBeacon(WORKER+'/lead',new Blob([corpo],{type:'text/plain'}))))fetch(WORKER+'/lead',{method:'POST',body:corpo,keepalive:true,mode:'no-cors'});}catch(x){}
+ ls('pm_lead','1');ls('pm_email','1');if(window.fbq)fbq('track','Lead');
+ fecha();const a=alvo;passa=true;a.click();passa=false;
+});
+md.querySelector('[data-fecha]').addEventListener('click',fecha);
+// "Ainda decidindo?": resumo por e-mail
+const rz=document.getElementById('rz'),rzE=document.getElementById('rz-e'),rzM=document.getElementById('rz-m');
+rz.addEventListener('submit',e=>{
+ e.preventDefault();const c=valido(rzE.value);
+ if(!c){rzM.textContent=rzE.value.trim()?'Confira o e-mail. Exemplo: voce@email.com':'Digite seu e-mail para receber o resumo.';rzM.style.color='var(--r)';rzE.setAttribute('aria-invalid','true');rzE.focus();return;}
+ let u={};try{u=JSON.parse(ls('pm_utm')||'{}');}catch(x){}
+ const qs=new URLSearchParams(location.search);['utm_source','utm_campaign','utm_content'].forEach(k=>{if(qs.get(k))u[k]=qs.get(k);});
+ const corpo=JSON.stringify({email:c,origem:'interessado',s:ls('pm_sid'),u});
+ try{if(!(navigator.sendBeacon&&navigator.sendBeacon(WORKER+'/lead',new Blob([corpo],{type:'text/plain'}))))fetch(WORKER+'/lead',{method:'POST',body:corpo,keepalive:true,mode:'no-cors'});}catch(x){}
+ ls('pm_email','1');if(window.fbq)fbq('track','Lead',{content_name:'Resumo por e-mail'});
+ rzE.removeAttribute('aria-invalid');rzM.style.color='var(--g)';rzM.textContent='Pronto! O resumo chega em alguns minutos. Olhe também o spam e a aba Promoções.';rz.reset();
+});
+md.addEventListener('click',e=>{if(e.target===md)fecha();});
+}
+</script>
+
+<script>
+{
+const IC={
+ cinema:'<path d="M4 8h40v28H4z" fill="none" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/><path d="M4 16h40M12 8v8M22 8v8M32 8v8" stroke="#111" stroke-width="3.5"/><path d="M20 22l10 6-10 6z" fill="#111"/>',
+ show:'<rect x="17" y="4" width="14" height="22" rx="7" fill="#111"/><path d="M11 20a13 13 0 0 0 26 0M24 33v9M16 42h16" stroke="#111" stroke-width="3.5" fill="none" stroke-linecap="round"/>',
+ teatro:'<path d="M6 8h22v14a11 11 0 0 1-22 0z" fill="#111"/><path d="M20 22h22v12a11 11 0 0 1-22 0z" fill="none" stroke="#111" stroke-width="3.5"/><circle cx="12" cy="16" r="2" fill="#fff6dc"/><circle cx="22" cy="16" r="2" fill="#fff6dc"/><path d="M11 24q6 5 12 0" stroke="#fff6dc" stroke-width="2.5" fill="none"/>',
+ jogo:'<circle cx="24" cy="24" r="18" fill="none" stroke="#111" stroke-width="3.5"/><path d="M24 15l8 6-3 9h-10l-3-9z" fill="#111"/><path d="M24 15V6M32 21l9-3M29 30l5 8M19 30l-5 8M16 21l-9-3" stroke="#111" stroke-width="3"/>'
+};
+const T=[['cinema','Cinema',40],['show','Show',120],['jogo','Jogo',60],['teatro','Teatro',80]];
+const brl=n=>'R$ '+n.toLocaleString('pt-BR');
+document.getElementById('tix').innerHTML=T.map(([k,n,v])=>`<div class="tk"><svg viewBox="0 0 48 48" aria-hidden="true">${IC[k]}</svg><b>${n}</b><s>${brl(v)}</s><em>${brl(v/2)}</em></div>`).join('');
+const R=[['Cinema, 12 vezes',240],['Um show',60],['Um jogo',30]];
+document.getElementById('rows').innerHTML='<h3>Economia no ano</h3>'+R.map(([l,v])=>`<div><span>${l}</span><span>+ ${brl(v)}</span></div>`).join('')+`<div><span>Total</span><span class="y">${brl(330)}</span></div>`;
+const F=[
+ ['Quanto custa?','A Digital custa R$ 39,90 à vista, ou até 7x de R$ 6,52 no cartão. A Física + Digital custa R$ 65,90 à vista, ou até 12x de R$ 6,81. O parcelamento tem juros de 3,49% ao mês.'],
+ ['Qual a diferença entre as duas?','O direito à meia é o mesmo. A Digital fica só no app do celular. A Física + Digital traz também o cartão impresso, enviado para sua casa sem frete, e a versão digital vem junto.'],
+ ['Quanto tempo demora?','A análise dos documentos leva até 24 horas. A versão digital costuma sair no mesmo dia, em horário comercial. O cartão físico chega em até 30 dias úteis.'],
+ ['Até quando vale?','Até 31/03/2027, como manda a lei.'],
+ ['Vale no ônibus?','Não. Vale para cinema, shows, teatro, estádios e eventos culturais.'],
+ ['Faço EAD. Posso pedir?','Pode, desde que seja um curso regular com matrícula ativa. Cursos livres de idiomas, informática e preparatórios não entram.'],
+ ['Quais documentos preciso enviar?','Comprovante de matrícula atual, RG ou CNH, CPF e uma foto de rosto sem boné, chapéu ou óculos escuros.'],
+ ['E se meus documentos forem recusados?','A resposta chega por e-mail e você pode mandar de novo. Se preferir, peça o reembolso em até 7 dias da compra.'],
+ ['Preciso mostrar a física?','Não. A digital tem QR Code e assinatura digital. Quem escolheu a Física + Digital pode usar o cartão quando o celular está sem bateria.'],
+ ['Quem emite a carteirinha?','A FESN. Esta página é de um parceiro de divulgação, e a compra é feita no checkout oficial do produto.'],['Vale para quem só se inscreveu em curso online grátis?','Não recomendamos. A lei fala de matrícula na educação básica ou superior, e cursos livres não dão direito. Quem pede assim pode ter a meia recusada na bilheteria.']
+];
+document.getElementById('faqs').innerHTML=F.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+// repassa UTMs e parâmetros de rastreio da URL para o checkout
+const qs=new URLSearchParams(location.search),keep=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','src','sck','fbclid'];
+const ck=[...document.querySelectorAll('a[href*="payment.ticto.app"]')];
+ck.forEach(a=>{const u=new URL(a.href);keep.forEach(k=>{if(qs.has(k)&&!u.searchParams.has(k))u.searchParams.set(k,qs.get(k));});a.href=u.toString();
+ a.addEventListener('click',()=>{if(window.fbq)fbq('track','InitiateCheckout',{content_name:'Carteirinha de estudante '+(a.dataset.n||''),content_ids:[a.dataset.id],value:parseFloat(a.dataset.v),currency:'BRL',num_items:1});});});
+// pop-up de upgrade ao escolher a Digital
+const up=document.getElementById('upgrade');let ultimo=null;
+const abre=e=>{e.preventDefault();ultimo=e.currentTarget;up.hidden=false;up.classList.add('on');up.querySelector('.btn').focus();document.addEventListener('keydown',esc);};
+const fecha=()=>{up.classList.remove('on');up.hidden=true;document.removeEventListener('keydown',esc);if(ultimo)ultimo.focus();};
+const esc=e=>{if(e.key==='Escape')fecha();if(e.key==='Tab'){const f=[...up.querySelectorAll('a,button')],p=f[0],u=f[f.length-1];if(e.shiftKey&&document.activeElement===p){e.preventDefault();u.focus();}else if(!e.shiftKey&&document.activeElement===u){e.preventDefault();p.focus();}}};
+document.querySelectorAll('[data-upgrade]').forEach(a=>a.addEventListener('click',abre));
+up.querySelector('[data-fecha]').addEventListener('click',fecha);
+up.addEventListener('click',e=>{if(e.target===up)fecha();});
+up.querySelectorAll('[data-up]').forEach(a=>a.addEventListener('click',()=>{if(window.fbq)fbq('trackCustom','UpgradePopup',{escolha:a.dataset.up});setTimeout(fecha,300);}));
+// esta aba vira a página de próximos passos enquanto o checkout abre em outra
+document.querySelectorAll('a[href*="payment.ticto.app"]').forEach(a=>a.addEventListener('click',()=>{
+ if(a.target!=='_blank')return;const q=new URLSearchParams(location.search);q.set('plano',a.dataset.id==='O7BF2F445'?'fisica':'digital');
+ setTimeout(()=>{location.href='obrigado.html?'+q.toString();},900);}));
+const v=document.getElementById('vsl'),som=document.getElementById('som');
+const tryPlay=()=>{const r=v.play();if(r&&r.catch)r.catch(()=>{});};
+tryPlay();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&v.muted)tryPlay();});
+som.addEventListener('click',()=>{v.muted=false;v.loop=false;v.currentTime=0;v.controls=true;tryPlay();som.classList.add('off');});
+const bar=document.getElementById('bar'),hero=document.querySelector('.hero');
+const io=new IntersectionObserver(e=>{const on=!e[0].isIntersecting;bar.classList.toggle('on',on);bar.setAttribute('aria-hidden',String(!on));bar.querySelector('a').tabIndex=on?0:-1;});
+io.observe(hero);
+}
+</script>
+<!-- Rastreio do funil (painel de métricas) -->
+<script src="https://painel-metricas.luxuryvalut-corp.workers.dev/t.js" async></script>
+</body>
+</html>

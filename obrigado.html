@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Próximos passos da sua carteirinha</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>
+window.PIXEL_ID='2120257578689883';
+(function(){var id=window.PIXEL_ID;if(!/^\d{8,20}$/.test(id))return;
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init',id);fbq('track','PageView');
+
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: direto, de amigo para estudante, sem exagero e sem pressão falsa
+   IDEA: a página se comporta como um ingresso de cinema, com picote e preço riscado
+   PICTURE: a VSL em moldura de celular no topo, com o mascote ingresso ao lado
+   COLOUR and TYPE: azul-noite do cinema, amarelo-ingresso, vermelho só no preço cheio, verde só no aprovado; Anton nos títulos, Inter no texto
+   LAYOUT: coluna central, bandas de largura total, botão amarelo repetido em 4 pontos e barra fixa no celular */
+:root{color-scheme:dark;--bg:#070b18;--bg2:#0d1328;--card:#121a33;--line:rgba(255,255,255,.12);--ink:#f3f4fa;--mut:#aab0c8;--y:#FFC83D;--y2:#FFB020;--r:#ff4d4d;--g:#33d17a;--paper:#fff6dc}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.5px;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,7vw,64px)}
+h2{font-size:clamp(32px,5vw,48px)}
+h3{font-size:20px;margin:0 0 6px}
+p{margin:0}
+a{color:inherit}
+.w{max-width:1080px;margin:0 auto}
+.band{padding:clamp(44px,7vw,88px) max(5vw,18px)}
+.alt{background:var(--bg2)}
+.y{color:var(--y)}
+.lead{color:var(--mut);font-size:18px;max-width:640px}
+.c{text-align:center}.c .lead{margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:64px;padding:0 34px;border-radius:999px;background:linear-gradient(180deg,#FFD65A,var(--y2));color:#111;font:400 26px/1 Anton,Impact,sans-serif;letter-spacing:1px;text-decoration:none;box-shadow:0 0 40px rgba(255,200,61,.35);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--mut);font-size:14px;margin-top:16px}
+.trust span::before{content:"✓ ";color:var(--g);font-weight:800}
+/* hero */
+.hero{background:radial-gradient(ellipse 60% 80% at 70% 0,rgba(255,200,61,.16),transparent 70%),radial-gradient(ellipse 80% 60% at 30% 100%,rgba(40,70,170,.3),transparent 70%),var(--bg);padding-top:28px}
+.top{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;color:var(--mut)}
+.top svg{width:40px;height:40px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center;margin-top:28px}
+.hgrid .lead{margin:18px 0 26px}
+.phone{position:relative;width:min(100%,360px);margin:0 auto;border-radius:44px;border:6px solid var(--y);background:#000;box-shadow:0 0 60px rgba(255,200,61,.25),0 30px 80px rgba(0,0,0,.6);overflow:hidden;aspect-ratio:9/16}
+.phone video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.vnote{color:var(--mut);font-size:13px;text-align:center;margin-top:10px}
+@media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}.hgrid .txt{order:0}.hgrid .vid{order:1}.hgrid .cta{order:2}.phone{width:min(100%,330px)}}
+.som{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 22px;border:0;border-radius:22px;background:rgba(255,200,61,.95);color:#111;font:500 15px/1.25 Inter,sans-serif;text-align:center;cursor:pointer;box-shadow:0 0 0 0 rgba(255,200,61,.6);animation:pulse 1.6s infinite;min-width:180px}
+.som b{font:400 24px Anton,sans-serif;letter-spacing:.5px}
+.som svg{width:40px;height:40px}
+.som:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.som.off{display:none}
+@keyframes pulse{70%{box-shadow:0 0 0 18px rgba(255,200,61,0)}100%{box-shadow:0 0 0 0 rgba(255,200,61,0)}}
+@media(prefers-reduced-motion:reduce){.som{animation:none}}
+/* tickets */
+.tix{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:34px}
+.tk{position:relative;background:var(--paper);color:#111;border-radius:20px;padding:20px 18px 18px;text-align:center}
+.tk::before,.tk::after{content:"";position:absolute;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:var(--bg2)}
+.tk::before{left:-13px}.tk::after{right:-13px}
+.tk svg{width:44px;height:44px}
+.tk b{display:block;font-size:16px;margin-top:6px}
+.tk s{display:block;color:var(--r);font:400 26px Anton,sans-serif;text-decoration-thickness:3px;margin-top:6px}
+.tk em{display:block;font:400 46px/1 Anton,sans-serif;font-style:normal;color:#111;white-space:nowrap}
+.small{color:var(--mut);font-size:13px;margin-top:14px}
+@media(max-width:700px){.tix{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* conta */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:30px;align-items:stretch}
+.box{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px}
+.rows div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.rows div:last-child{border:0}
+.rows span:last-child{white-space:nowrap;font-weight:800}
+.tot{display:flex;flex-direction:column;justify-content:center;text-align:center;background:linear-gradient(180deg,rgba(255,200,61,.12),rgba(255,200,61,.03));border-color:rgba(255,200,61,.5)}
+.tot .n{font:400 clamp(56px,10vw,88px)/1 Anton,sans-serif;color:var(--y);white-space:nowrap}
+.tot .vs{margin-top:12px;color:var(--mut)}
+.tot .vs b{color:var(--ink);white-space:nowrap}
+@media(max-width:700px){.calc{grid-template-columns:minmax(0,1fr)}}
+/* passos */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px}
+.step .k{display:inline-block;background:var(--y);color:#111;font:400 18px Anton,sans-serif;letter-spacing:1px;padding:6px 14px;border-radius:10px;margin-bottom:14px}
+.step p{color:var(--mut)}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+/* recebe */
+.get{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:center}
+.list{list-style:none;padding:0;margin:20px 0 28px;display:grid;gap:12px}
+.list li{display:flex;gap:12px;align-items:flex-start}
+.list li::before{content:"";flex:none;width:24px;height:24px;margin-top:2px;border-radius:50%;background:var(--g) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' stroke='%230b1024' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.price{font:400 64px/1 Anton,sans-serif;color:var(--y);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.price small{font:500 16px Inter,sans-serif;color:var(--mut)}
+@media(max-width:760px){.get{grid-template-columns:minmax(0,1fr)}.shot{max-width:340px}}
+/* quem / onde */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:30px}
+.ok{border-color:rgba(51,209,122,.5)}.no{border-color:rgba(255,77,77,.45)}
+.box ul{margin:10px 0 0;padding-left:20px;color:var(--mut)}.box li{margin:6px 0}
+.tag{display:inline-block;font-weight:800;font-size:14px;padding:4px 12px;border-radius:999px}
+.tag.g{background:rgba(51,209,122,.15);color:var(--g)}.tag.r{background:rgba(255,77,77,.15);color:var(--r)}
+.docs{margin-top:18px}
+@media(max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+/* confiança */
+.trustg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}
+.trustg .box{padding:22px}.trustg p{color:var(--mut);font-size:15px}
+@media(max-width:860px){.trustg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.trustg{grid-template-columns:minmax(0,1fr)}}
+/* faq */
+.faq{max-width:760px;margin:30px auto 0}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font-weight:700;font-size:18px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--y);font:400 28px/1 Anton,sans-serif}
+details[open] summary::after{content:"–"}
+summary:focus-visible{outline:2px solid var(--y);outline-offset:4px}
+details p{color:var(--mut);padding:0 0 20px}
+/* fim */
+.end{background:radial-gradient(ellipse 70% 90% at 50% 0,rgba(255,200,61,.18),transparent 70%),var(--bg)}
+.mascot{width:110px;height:110px;margin:0 auto 18px;display:block}
+footer{padding:30px max(5vw,18px) 110px;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+footer p+p{margin-top:8px}
+.shot{display:block;width:100%;max-width:440px;height:auto;margin:0 auto;filter:drop-shadow(0 30px 60px rgba(0,0,0,.55))}
+.shot-cap{color:var(--mut);font-size:13px;text-align:center;margin-top:8px}
+.prose{max-width:720px;margin-top:22px;display:grid;gap:14px;color:var(--mut)}
+.prose b{color:var(--ink)}
+.no-p{color:var(--mut);margin-top:10px}
+@media(max-width:420px){.btn{font-size:21px;padding:0 20px;white-space:nowrap;width:100%}}
+.plans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:30px;align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;background:var(--card);border:2px solid var(--line);border-radius:28px;padding:26px}
+.plan.rec{border-color:var(--y);box-shadow:0 0 50px rgba(255,200,61,.18)}
+.plan img{display:block;height:230px;width:auto;max-width:100%;margin:6px auto 14px;object-fit:contain;filter:drop-shadow(0 20px 40px rgba(0,0,0,.5))}
+.plan h3{font:400 30px/1.1 Anton,Impact,sans-serif;text-transform:uppercase;margin:0}
+.pp{font:400 60px/1 Anton,Impact,sans-serif;color:var(--y);margin-top:10px;white-space:nowrap}
+.pi{color:var(--mut);font-size:15px;margin-top:6px}
+.plan .list{margin:18px 0 24px;flex:1}
+.plan .btn{width:100%}
+.ptag{position:absolute;top:-14px;left:24px;background:var(--y);color:#111;font-weight:800;font-size:13px;padding:5px 12px;border-radius:999px}
+.ptag.alt2{background:#1c2a55;color:var(--ink);border:1px solid var(--line)}
+.list li.no{color:var(--mut)}
+.list li.no::before{background:#2a3560 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 12h10' stroke='%23aab0c8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.btn.ghost{background:transparent;color:var(--y);border:3px solid var(--y);box-shadow:none}
+@media(max-width:760px){.plans{grid-template-columns:minmax(0,1fr)}.plan img{height:200px}}
+/* barra fixa */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;align-items:center;gap:14px;justify-content:center;padding:12px max(4vw,14px) calc(12px + env(safe-area-inset-bottom));background:rgba(7,11,24,.94);border-top:1px solid var(--line);backdrop-filter:blur(8px);transform:translateY(110%);transition:transform .25s}
+.bar.on{transform:none}
+.bar .p{font:400 22px Anton,sans-serif;color:var(--y);white-space:nowrap}
+.bar .btn{min-height:52px;font-size:20px;padding:0 22px;width:auto}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.bar{transition:none}}
+.cmp{max-width:760px;margin:34px auto 0;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--card)}
+.cr{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--line)}
+.cr span{padding:13px 12px;font-size:15px;text-align:center}.cr span:first-child{text-align:left;color:var(--mut)}
+.cr .hl{background:rgba(255,200,61,.09);font-weight:700}.cr .x{color:var(--r)}
+.ch{border-top:0}.ch span{font:400 18px Anton,sans-serif;letter-spacing:.5px;color:var(--ink)}.ch .hl{color:var(--y)}
+.cf b{display:block;color:var(--y);font:400 26px Anton,sans-serif}.cf small{color:var(--mut);font-weight:500}
+@media(max-width:480px){.cr span{font-size:13px;padding:11px 8px}}
+/* pop-up de upgrade */
+.up{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(3,6,15,.78)}
+.up.on{display:flex}
+.up .card{position:relative;max-width:440px;width:100%;background:#101935;border:2px solid var(--y);border-radius:18px;padding:40px 22px 20px;text-align:center}
+.up .x{position:absolute;top:8px;right:10px;width:40px;height:40px;border:0;background:none;color:var(--mut);font-size:28px;cursor:pointer}
+.up h3{font:400 28px/1.1 Anton,sans-serif;margin:0 0 8px}
+.up .pr{margin:10px 0 4px;color:var(--mut)}.up .pr b{display:block;font:400 40px Anton,sans-serif;color:var(--y)}
+.up ul{text-align:left;margin:14px 0 18px}
+.up .no-up{display:block;margin-top:14px;color:var(--mut);text-decoration:underline;font-size:16px;min-height:44px;line-height:44px}
+@media(prefers-reduced-motion:reduce){.up{transition:none}}
+/* e-mail do passo a passo */
+.mb{max-width:620px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 22px;text-align:center}
+.mb h2{font-size:clamp(24px,5vw,32px)}.mb p{color:var(--mut)}
+#fm{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+#fm input{flex:1 1 220px;min-height:56px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#070b18;color:var(--ink);font:17px Inter,system-ui,sans-serif}
+#fm input:focus{outline:2px solid var(--y);outline-offset:2px}
+#fm .btn{flex:1 1 200px;min-height:56px;font-size:20px;padding:0 18px;width:auto;margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* próximos passos */
+.pend{background:#1c2a55;border-bottom:1px solid var(--line);padding:12px max(5vw,18px);text-align:center;font-size:15px}
+.pend a{color:var(--y);font-weight:800}
+.ok-h{display:flex;align-items:center;gap:14px}.ok-h i{flex:none;width:46px;height:46px;border-radius:50%;background:var(--g);display:grid;place-items:center;color:#0b1024;font:800 26px Inter;font-style:normal}
+.of{max-width:620px;margin:30px auto 0;background:var(--card);border:2px solid var(--y);border-radius:28px;padding:30px 24px;text-align:center;box-shadow:0 0 50px rgba(255,200,61,.15)}
+.of .k{display:inline-block;background:var(--y);color:#111;font-weight:800;font-size:13px;padding:5px 12px;border-radius:999px}
+.of h2{margin-top:14px;font-size:clamp(28px,6vw,40px)}
+.of .lead{margin:12px auto 0}
+.of .list{text-align:left;max-width:460px;margin:20px auto 22px}
+.of .pp s{color:var(--r);font-size:28px;margin-right:8px;text-decoration-thickness:3px}
+.of .pp small{display:block;font:500 15px Inter,sans-serif;color:var(--mut);margin-top:6px}
+.of .btn{width:100%;margin-top:20px;white-space:normal;line-height:1.1;padding:12px 20px}
+.of .not{display:block;margin:14px auto 0;background:none;border:0;color:var(--mut);text-decoration:underline;font:500 16px Inter,sans-serif;min-height:44px;cursor:pointer}
+.of .prog{color:var(--mut);font-size:13px;margin-top:18px}
+.vit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+.vi{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.vi h3{margin-top:10px}.vi p{color:var(--mut);font-size:15px;flex:1}
+.vi .pr{font:400 30px Anton,sans-serif;color:var(--y);margin:12px 0}
+.vi .b2{display:inline-flex;justify-content:center;align-items:center;min-height:48px;border-radius:999px;border:2px solid var(--y);color:var(--y);text-decoration:none;font:400 18px Anton,sans-serif;letter-spacing:.5px}
+.vi .lk{font-size:13px;color:var(--mut)}
+@media(max-width:860px){.vit{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.vit{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="pend" id="pend" hidden>Ainda não terminou o pagamento? <a id="voltar" href="#" target="_blank" rel="noopener">Voltar ao pagamento</a></div>
+
+<header class="band hero">
+ <div class="w">
+  <div class="ok-h"><i aria-hidden="true">✓</i><h1 style="font-size:clamp(30px,6vw,48px)">Pedido feito? Veja os próximos passos</h1></div>
+  <div class="steps">
+   <div class="step"><span class="k">PASSO 1</span><h3>Confira o seu e-mail</h3><p>Depois do pagamento aprovado, chega um e-mail com as instruções. Olhe também a caixa de spam e promoções.</p></div>
+   <div class="step"><span class="k">PASSO 2</span><h3>Mande os documentos</h3><p>Foto de rosto, RG ou CNH, CPF e comprovante de matrícula deste ano. A resposta chega por e-mail em até 24 horas.</p></div>
+   <div class="step"><span class="k">PASSO 3</span><h3>Comece a usar</h3><p>A digital aparece no app, quase sempre no mesmo dia. O cartão físico chega pelo correio em até 30 dias úteis.</p></div>
+  </div>
+ </div>
+</header>
+
+<section class="band" id="mail" hidden>
+ <div class="w">
+  <div class="mb">
+   <h2>Receba o passo a passo no seu e-mail</h2>
+   <p>Mandamos o link para terminar o pagamento e a lista de documentos, para você não perder nada.</p>
+   <form id="fm" novalidate>
+    <label for="fm-e" class="sr">Seu e-mail</label>
+    <input id="fm-e" type="email" autocomplete="email" inputmode="email" placeholder="Seu melhor e-mail" aria-describedby="fm-m" required>
+    <button class="btn" type="submit">ME MANDA NO E-MAIL</button>
+   </form>
+   <p class="small" id="fm-m" aria-live="polite">Você sai da lista quando quiser.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="ofertas">
+ <div class="w">
+  <h2 class="c">Para quem acabou de pedir a carteirinha</h2>
+  <p class="lead c" style="margin:14px auto 0">Materiais nossos para aproveitar melhor a vida de estudante. São opcionais e não mudam o seu pedido.</p>
+  <div class="of" id="of" aria-live="polite"></div>
+ </div>
+</section>
+
+<section class="band" id="vitrine" hidden>
+ <div class="w">
+  <h2 class="c">Todos os materiais do estudante</h2>
+  <div class="vit" id="vit"></div>
+ </div>
+</section>
+
+<footer>
+ <div class="w">
+  <p>Os materiais desta página são produtos próprios, independentes, sem vínculo com a FESN ou com as empresas citadas. A carteirinha é emitida pela FESN e comprada no checkout da Ticto.</p>
+  <p><a href="index.html">Voltar para a página da carteirinha</a> · <a href="privacidade.html">Política de privacidade</a></p>
+ </div>
+</footer>
+
+<script>
+{
+/* ====== CONFIGURAÇÃO ======
+   Cada produto tem duas ofertas na Ticto: o preço normal ("link") e o preço menor que aparece se a pessoa recusar ("link_baixo").
+   Cole os links de checkout entre as aspas. Produto sem "link" não aparece; sem "link_baixo", pula direto para o próximo.
+   Os order bumps (Guia da meia, Currículos, Kit Calouro, Templates e Planilha) ficam dentro da Ticto, no checkout dos produtos abaixo. */
+const P={
+ beneficios:{link:'',link_baixo:'',nome:'Guia de benefícios do estudante',preco:'14,90',preco_baixo:'9,90',tag:'Oferta só para esta página',titulo:'Pé-de-Meia, ENEM grátis, Prouni e Fies: quanto você pode ganhar?',texto:'O guia mostra, em uma página por benefício, quem tem direito, quanto vale e onde pedir, com o calendário do ano para não perder prazo.',itens:['Pé-de-Meia e isenção da taxa do ENEM','Prouni e Fies: nota, renda e como pedir','ID Jovem e passe estudantil','Calendário com todos os prazos do ano']},
+ estagio:{link:'',link_baixo:'',nome:'Guia do primeiro estágio',preco:'17,90',preco_baixo:'11,90',tag:'Próximo passo',titulo:'Seu primeiro estágio começa com o currículo certo',texto:'Direitos do estagiário, currículo sem experiência, onde achar vagas e como ir bem na entrevista e na dinâmica.',itens:['Seus direitos pela Lei do Estágio','Currículo e LinkedIn sem experiência','Onde achar vagas e rotina de candidatura','As perguntas que mais caem na entrevista']},
+ lista:{link:'',link_baixo:'',nome:'Lista de descontos para estudante',preco:'12,90',preco_baixo:'7,90',tag:'Economize de novo',titulo:'Spotify, Notion, GitHub e mais com preço de estudante',texto:'A lista de serviços que dão desconto para estudante, com quanto custa, quem pode pedir e o link certo para ativar.',itens:['Música, streaming e apps com preço de estudante','Ferramentas grátis para quem estuda','Quem pode pedir e o que precisa comprovar','Links diretos para ativar']},
+ clube:{link:'',link_baixo:'',nome:'Clube do Estudante',preco:'9,90',preco_baixo:'5,90',mensal:true,tag:'Todo mês',titulo:'Os eventos com meia da sua cidade, num só lugar',texto:'Uma área só para membros com shows, cinema, teatro e jogos perto de você, mostrando o preço sem carteirinha, com carteirinha e quanto você economiza.',itens:['Eventos do seu estado, atualizados toda semana','Preço com e sem a carteirinha lado a lado','Contador de quanto você já economizou','Cancele quando quiser']},
+ meia:{link:'',nome:'Guia da meia-entrada',preco:'5,90',texto:'Onde vale, como comprar online e o que dizer se recusarem a sua meia.'},
+ curriculo:{link:'',nome:'Modelos de currículo',preco:'6,90',texto:'Três modelos em Word: ensino médio, faculdade sem experiência e com experiência.'},
+ kit:{link:'',nome:'Kit Calouro',preco:'6,90',texto:'Checklist do primeiro semestre e planilha de gastos, provas e faltas.'},
+ templates:{link:'',nome:'Templates de estudo',preco:'5,90',texto:'Planilha de provas, faltas, médias, resumos e rotina da semana.'},
+ planilha:{link:'',nome:'Planilha: quanto a meia me devolveu',preco:'4,90',texto:'Anote cada uso e veja quando a carteirinha já se pagou.'}
+};
+/* Ordem das ofertas. Em cada uma: aceitou vai para a próxima; recusou vê o mesmo produto mais barato e depois segue. */
+const ORDEM=['beneficios','estagio','lista','clube'];
+const q=new URLSearchParams(location.search),keep=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','src','sck','fbclid'];
+const comUtm=l=>{try{const u=new URL(l);keep.forEach(k=>{if(q.has(k)&&!u.searchParams.has(k))u.searchParams.set(k,q.get(k));});return u.toString();}catch(e){return l;}};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// faixa "ainda não pagou?"
+const plano=q.get('plano');
+if(plano){const l=plano==='fisica'?'https://payment.ticto.app/O7BF2F445?pid=AF75C54174':'https://payment.ticto.app/O2B4D11CF?pid=AF4D83E725';
+ document.getElementById('voltar').href=comUtm(l);document.getElementById('pend').hidden=false;}
+const of=document.getElementById('of');
+// e-mail com o passo a passo (só aparece para quem ainda não deixou o e-mail)
+const WORKER='https://painel-metricas.luxuryvalut-corp.workers.dev';
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){}};
+if(!ls('pm_email')){
+ const mail=document.getElementById('mail'),fm=document.getElementById('fm'),fe=document.getElementById('fm-e'),fmm=document.getElementById('fm-m');mail.hidden=false;
+ fm.addEventListener('submit',e=>{
+  e.preventDefault();const v=fe.value.trim().toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(v)){fmm.style.color='var(--r)';fmm.textContent=v?'Confira o e-mail. Exemplo: voce@email.com':'Digite seu e-mail.';fe.setAttribute('aria-invalid','true');fe.focus();return;}
+  let u={};try{u=JSON.parse(ls('pm_utm')||'{}');}catch(x){}
+  const corpo=JSON.stringify({email:v,origem:'pos_checkout',plano:plano==='digital'?'digital':'fisica',s:ls('pm_sid'),u});
+  try{if(!(navigator.sendBeacon&&navigator.sendBeacon(WORKER+'/lead',new Blob([corpo],{type:'text/plain'}))))fetch(WORKER+'/lead',{method:'POST',body:corpo,keepalive:true,mode:'no-cors'});}catch(x){}
+  ls('pm_email','1');if(window.fbq)fbq('track','Lead',{content_name:'Passo a passo por e-mail'});
+  fe.removeAttribute('aria-invalid');fmm.style.color='var(--g)';fmm.textContent='Pronto! Chega em alguns minutos. Olhe também o spam e a aba Promoções.';fm.hidden=true;
+ });
+}
+const ativo=id=>id&&P[id]&&P[id].link;
+const seguinte=id=>{for(let k=ORDEM.indexOf(id)+1;k<ORDEM.length;k++)if(ativo(ORDEM[k]))return ORDEM[k];return null;};
+function mostra(id,baixo){
+ if(id&&!ativo(id))id=seguinte(id);
+ if(!id){of.hidden=true;vitrine();return;}
+ const o=P[id],preco=baixo?o.preco_baixo:o.preco,link=baixo?o.link_baixo:o.link,per=o.mensal?'/MÊS':'';
+ of.innerHTML=baixo
+ ?`<span class="k">Só nesta página</span><h2>Tudo bem. Que tal por R$ ${preco}${o.mensal?' por mês':''}?</h2><p class="lead">O mesmo ${esc(o.nome)}, completo, por um valor menor. Esta oferta não aparece de novo.</p>
+ <ul class="list">${o.itens.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>
+ <div class="pp">R$ ${preco}${o.mensal?'<small>por mês, cancele quando quiser</small>':'<small>pagamento único</small>'}</div>`
+ :`<span class="k">${esc(o.tag||'')}</span><h2>${esc(o.titulo)}</h2><p class="lead">${esc(o.texto)}</p>
+ <ul class="list">${o.itens.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>
+ <div class="pp">R$ ${preco}${o.mensal?'<small>por mês</small>':'<small>pagamento único</small>'}</div>`;
+ of.innerHTML+=`<a class="btn" href="${esc(comUtm(link))}" target="_blank" rel="noopener" data-sim>SIM, QUERO POR R$ ${preco}${per}</a>
+ <button class="not" type="button" data-nao>Não, obrigado</button>`;
+ of.querySelector('[data-sim]').addEventListener('click',()=>{if(window.fbq)fbq('track','InitiateCheckout',{content_name:o.nome+(baixo?' (oferta menor)':''),value:parseFloat(preco.replace(',','.')),currency:'BRL'});setTimeout(()=>mostra(seguinte(id),false),600);});
+ of.querySelector('[data-nao]').addEventListener('click',()=>{if(!baixo&&o.link_baixo)mostra(id,true);else mostra(seguinte(id),false);of.scrollIntoView({block:'start'});});
+}
+function vitrine(){
+ const ids=Object.keys(P).filter(ativo);if(!ids.length)return;
+ document.getElementById('vit').innerHTML=ids.map(id=>{const o=P[id];return `<div class="vi"><span class="lk">${o.mensal?'Assinatura':'Material digital'}</span><h3>${esc(o.nome)}</h3><p>${esc(o.texto)}</p><div class="pr">R$ ${o.preco}${o.mensal?'/mês':''}</div><a class="b2" href="${esc(comUtm(o.link))}" target="_blank" rel="noopener">QUERO ESTE</a></div>`;}).join('');
+ document.getElementById('vitrine').hidden=false;
+}
+if(ORDEM.some(ativo))mostra(ORDEM[0],false);else{document.getElementById('ofertas').hidden=true;vitrine();}
+}
+</script>
+</body>
+</html>
