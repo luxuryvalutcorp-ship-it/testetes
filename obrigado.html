@@ -274,11 +274,12 @@ const comUtm=l=>{try{const u=new URL(l);keep.forEach(k=>{if(q.has(k)&&!u.searchP
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // faixa "ainda não pagou?"
 const plano=q.get('plano');
-if(plano){const l=plano==='fisica'?'https://payment.ticto.app/O7BF2F445?pid=AF75C54174':'https://payment.ticto.app/O2B4D11CF?pid=AF4D83E725';
+let qok=false;try{qok=localStorage.getItem('pm_quiz')==='ok';}catch(e){}
+if(plano&&qok){const l=plano==='fisica'?'https://payment.ticto.app/O7BF2F445?pid=AF75C54174':'https://payment.ticto.app/O2B4D11CF?pid=AF4D83E725';
  document.getElementById('voltar').href=comUtm(l);document.getElementById('pend').hidden=false;}
 const of=document.getElementById('of');
 // e-mail com o passo a passo (só aparece para quem ainda não deixou o e-mail)
-const WORKER='https://painel-metricas.luxuryvalut-corp.workers.dev';
+const WORKER='https://painel.estudantepagameia.com.br';
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){}};
 if(!ls('pm_email')){
  const mail=document.getElementById('mail'),fm=document.getElementById('fm'),fe=document.getElementById('fm-e'),fmm=document.getElementById('fm-m');mail.hidden=false;
