@@ -187,6 +187,17 @@ footer p+p{margin-top:8px}
 .rz .btn{flex:1 1 200px;min-height:60px;font-size:22px;padding:0 20px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .up .no-up{display:block;margin-top:14px;color:var(--mut);text-decoration:underline;font-size:16px;min-height:44px;line-height:44px}
+/* quiz: tem direito à meia? */
+.qz .card{text-align:left;max-height:calc(100dvh - 32px);overflow-y:auto}.qz h3{text-align:left}
+.qz .pg{color:var(--mut);font-size:13px;font-weight:700;letter-spacing:.5px;margin:0 0 8px}
+.qz .ops{display:grid;gap:10px;margin:16px 0 4px}
+.qz .op{display:block;width:100%;min-height:52px;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:#070b18;color:var(--ink);font:600 16px/1.3 Inter,system-ui,sans-serif;text-align:left;cursor:pointer}
+.qz .op:hover{border-color:var(--y)}.qz .op:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.qz .btn{width:100%;font-size:21px;padding:8px 16px;white-space:normal;text-align:center;line-height:1.1;margin-top:14px}
+.qz .vt{display:block;margin-top:12px;color:var(--mut);text-decoration:underline;background:none;border:0;font:15px Inter,system-ui,sans-serif;cursor:pointer;min-height:44px}
+.qz .ic{font:400 44px/1 Anton,sans-serif;margin-bottom:6px}.qz .ic.s{color:var(--g)}.qz .ic.n{color:var(--y)}
+.qz .tip{color:var(--mut);font-size:15px}
+.tq{max-width:640px;margin:0 auto;text-align:center}.tq .btn{margin-top:18px}
 @media(prefers-reduced-motion:reduce){.up{transition:none}}
 </style>
 </head>
@@ -241,6 +252,14 @@ footer p+p{margin-top:8px}
    <div class="step"><span class="k">PASSO 2</span><h3>Mande os documentos</h3><p>Pelo celular mesmo: foto de rosto, RG ou CNH, CPF e comprovante de matrícula. A resposta chega por e-mail em até 24 horas.</p></div>
    <div class="step"><span class="k">PASSO 3</span><h3>Receba</h3><p>A digital aparece no app, quase sempre no mesmo dia se você mandou tudo em horário comercial. Se você escolheu a Física + Digital, o cartão chega pelo correio em até 30 dias úteis, sem custo de frete.</p></div>
   </div>
+ </div>
+</section>
+
+<section class="band" id="teste">
+ <div class="w tq">
+  <h2>Você tem direito à meia?</h2>
+  <p class="lead" style="margin:14px auto 0">Responda 4 perguntas rápidas e descubra antes de pagar.</p>
+  <button class="btn" type="button" data-quiz>FAZER O TESTE</button>
  </div>
 </section>
 
@@ -396,10 +415,92 @@ footer p+p{margin-top:8px}
  </div>
 </div>
 
+<div class="up qz" id="quiz" role="dialog" aria-modal="true" aria-labelledby="qz-t" hidden>
+ <div class="card">
+  <button class="x" type="button" aria-label="Fechar" data-fecha>&times;</button>
+  <div id="qz-c" aria-live="polite"></div>
+ </div>
+</div>
+
+<script>
+// quiz: confere se a pessoa é estudante antes do checkout (uma vez por pessoa)
+{
+// Link para quem ainda não é estudante se matricular (troque pelo seu link de afiliado quando tiver).
+const LINK_MATRICULA='https://querobolsa.com.br/';
+const md=document.getElementById('quiz'),cx=document.getElementById('qz-c');
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){}};
+const ev=(r)=>{if(window.fbq)fbq('trackCustom','Quiz',{resultado:r});};
+let alvo=null,volta=null,passa=false,dicas=[],hist=[];
+// cada opção: [texto, próximo passo]. Números = próxima pergunta; texto = resultado.
+const P=[
+ {t:'Qual é a sua situação hoje?',o:[
+  ['Estou matriculado e estudando',1],
+  ['Já fiz a matrícula, mas as aulas ainda não começaram',1],
+  ['Só me inscrevi no vestibular ou no ENEM',':inscrito'],
+  ['Tranquei a matrícula',':trancado'],
+  ['Já me formei ou terminei os estudos',':formado'],
+  ['Não estou estudando',':nao']]},
+ {t:'Qual é o seu curso?',o:[
+  ['Ensino fundamental',2],['Ensino médio',2],['EJA ou supletivo',2],['Curso técnico',2],
+  ['Faculdade presencial',2],['Faculdade EAD',2],['Pós-graduação, mestrado ou doutorado',2],
+  ['Cursinho pré-vestibular ou preparatório para concurso',':livre'],
+  ['Idiomas, informática ou outro curso livre',':livre'],
+  ['Curso online grátis',':livre']]},
+ {t:'Você tem o comprovante de matrícula deste semestre?',o:[
+  ['Sim, já tenho',3],['Consigo baixar no portal do aluno',3],
+  ['Ainda não, preciso pedir na secretaria','3+comp'],['Não sei onde conseguir','3+comp']]},
+ {t:'Você tem RG ou CNH?',o:[
+  ['Sim, tenho RG',':ok'],['Sim, tenho CNH',':ok'],['Ainda não tenho nenhum dos dois',':ok+doc']]}
+];
+const TIP={comp:'Peça a declaração de matrícula na secretaria ou procure no portal do aluno. Costuma sair no mesmo dia.',doc:'Para a análise é preciso RG ou CNH. A primeira via do RG é gratuita no posto de identificação do seu estado.'};
+const NAO={
+ inscrito:['Falta concluir a matrícula','A inscrição no vestibular ou no ENEM ainda não dá direito à meia. Assim que você fizer a matrícula no curso, já pode pedir a carteirinha.'],
+ trancado:['Com a matrícula trancada não dá','Durante o trancamento você não tem direito à meia-entrada. Reative a matrícula ou comece um curso novo.'],
+ formado:['A meia é para quem está estudando','Depois de formado, o direito acaba. Se quiser voltar a estudar, uma pós ou um curso técnico já dão direito.'],
+ nao:['Primeiro, você precisa estar matriculado','A meia-entrada é para quem tem matrícula ativa em escola, curso técnico ou faculdade, inclusive EAD.'],
+ livre:['Esse curso não dá direito à meia','Cursinhos, idiomas, informática e cursos livres ficam de fora. A lei vale para educação básica, técnica e superior.']
+};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const foco=()=>setTimeout(()=>{const f=cx.querySelector('.btn,.op,button');if(f)f.focus();},30);
+const pergunta=i=>{const q=P[i];
+ cx.innerHTML=`<p class="pg">PERGUNTA ${i+1} DE ${P.length}</p><h3 id="qz-t">${esc(q.t)}</h3><div class="ops">${q.o.map(([l],k)=>`<button class="op" type="button" data-k="${k}">${esc(l)}</button>`).join('')}</div>${hist.length?'<button class="vt" type="button" data-volta>Voltar</button>':''}`;
+ cx.querySelectorAll('.op').forEach(b=>b.addEventListener('click',()=>{hist.push([i,dicas.slice()]);ir(q.o[+b.dataset.k][1]);}));
+ const vb=cx.querySelector('[data-volta]');if(vb)vb.addEventListener('click',()=>{const [j,d]=hist.pop();dicas=d;pergunta(j);});foco();};
+const ir=d=>{
+ if(typeof d==='number')return pergunta(d);
+ const [alvoP,dica]=String(d).split('+');if(dica)dicas.push(dica);
+ if(/^\d+$/.test(alvoP))return pergunta(+alvoP);
+ const r=alvoP.slice(1);if(r==='ok')return aprovado();naoEstuda(r);};
+const botaoSegue=()=>alvo?'<button class="btn" type="button" data-segue>CONTINUAR PARA O PEDIDO</button>':'<a class="btn" href="#planos" data-segue>VER OS PLANOS</a>';
+const aprovado=()=>{ls('pm_quiz','ok');ev(dicas.length?'estudante_'+dicas.join('_'):'estudante');
+ const tips=dicas.map(k=>`<p class="tip">• ${TIP[k]}</p>`).join('');
+ cx.innerHTML=`<div class="ic s">✓</div><h3 id="qz-t">Você tem direito à meia-entrada</h3>${tips||'<p class="tip">No pedido você manda o comprovante de matrícula, RG ou CNH, CPF e uma foto de rosto, tudo pelo celular.</p>'}${tips?'<p class="tip">Você pode pagar agora e mandar os documentos quando estiverem prontos.</p>':''}${botaoSegue()}`;
+ const b=cx.querySelector('[data-segue]');if(b)b.addEventListener('click',segue);foco();};
+const naoEstuda=r=>{ev('nao_'+r);const [t,x]=NAO[r]||NAO.nao;
+ const bt=LINK_MATRICULA?`<a class="btn" href="${esc(LINK_MATRICULA)}" target="_blank" rel="noopener" data-matricula>QUERO ME MATRICULAR</a><p class="tip" style="margin-top:12px">Veja cursos com bolsa, de faculdade, técnico e EAD. Depois de matriculado, volte aqui e peça sua carteirinha.</p>`:'<p class="tip">Depois de se matricular, volte aqui e peça a sua carteirinha.</p>';
+ cx.innerHTML=`<div class="ic n">!</div><h3 id="qz-t">${esc(t)}</h3><p class="tip">${esc(x)}</p>${bt}<button class="vt" type="button" data-refaz>Refazer o teste</button>`;
+ const m=cx.querySelector('[data-matricula]');if(m)m.addEventListener('click',()=>ev('clicou_matricula'));
+ cx.querySelector('[data-refaz]').addEventListener('click',()=>{dicas=[];hist=[];pergunta(0);});foco();};
+const trap=e=>{if(e.key==='Escape')fecha();if(e.key==='Tab'){const f=[...md.querySelectorAll('a,button')],p=f[0],u=f[f.length-1];if(e.shiftKey&&document.activeElement===p){e.preventDefault();u.focus();}else if(!e.shiftKey&&document.activeElement===u){e.preventDefault();p.focus();}}};
+const abre=a=>{alvo=a||null;volta=document.activeElement;dicas=[];hist=[];md.hidden=false;md.classList.add('on');document.addEventListener('keydown',trap);pergunta(0);ev('abriu');};
+const fecha=()=>{md.classList.remove('on');md.hidden=true;document.removeEventListener('keydown',trap);if(volta&&volta.focus)volta.focus();};
+const segue=e=>{const a=alvo;fecha();if(a){e.preventDefault();passa=true;a.click();passa=false;}};
+document.addEventListener('click',e=>{
+ const a=e.target.closest&&e.target.closest('a[href*="payment.ticto.app"],[data-upgrade]');
+ if(!a||passa||ls('pm_quiz')==='ok'||a.closest('#upgrade'))return;
+ e.preventDefault();e.stopImmediatePropagation();abre(a);
+},true);
+document.querySelectorAll('[data-quiz]').forEach(b=>b.addEventListener('click',()=>abre(null)));
+if(location.hash==='#teste')setTimeout(()=>abre(null),400);
+md.querySelector('[data-fecha]').addEventListener('click',fecha);
+md.addEventListener('click',e=>{if(e.target===md)fecha();});
+}
+</script>
+
 <script>
 // pede o e-mail antes de abrir o checkout (uma vez por pessoa)
 {
-const WORKER='https://painel-metricas.luxuryvalut-corp.workers.dev';
+const WORKER='https://painel.estudantepagameia.com.br';
 const md=document.getElementById('lead'),fm=md.querySelector('form'),inp=md.querySelector('#ld-c'),er=md.querySelector('#ld-e');
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){}};
 let alvo=null,passa=false,volta=null;
@@ -496,6 +597,6 @@ io.observe(hero);
 }
 </script>
 <!-- Rastreio do funil (painel de métricas) -->
-<script src="https://painel-metricas.luxuryvalut-corp.workers.dev/t.js" async></script>
+<script src="https://painel.estudantepagameia.com.br/t.js" async></script>
 </body>
 </html>
