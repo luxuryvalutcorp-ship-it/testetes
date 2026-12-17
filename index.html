@@ -199,9 +199,101 @@ footer p+p{margin-top:8px}
 .qz .tip{color:var(--mut);font-size:15px}
 .tq{max-width:640px;margin:0 auto;text-align:center}.tq .btn{margin-top:18px}
 @media(prefers-reduced-motion:reduce){.up{transition:none}}
+
+/* ===== v5: quiz de entrada, botões animados, preço promocional, FESN em destaque ===== */
+/* visual menos "gerado": menos brilho difuso, sombra dura de impresso, leve rotação nos ingressos */
+.btn{position:relative;overflow:hidden;isolation:isolate;box-shadow:0 5px 0 #a86f00,0 12px 24px rgba(0,0,0,.35);transition:transform .18s cubic-bezier(.3,1.6,.5,1),box-shadow .18s,filter .18s}
+.btn::before{content:"";position:absolute;inset:0 auto 0 -60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);z-index:-1;animation:brilho 3.6s ease-in-out infinite}
+.btn::after{content:"→";display:inline-block;margin-left:2px;transition:transform .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 0 #a86f00,0 18px 30px rgba(0,0,0,.4);filter:saturate(1.15)}
+.btn:hover::after{transform:translateX(5px)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #a86f00,0 6px 12px rgba(0,0,0,.35)}
+.btn.ghost{box-shadow:0 5px 0 rgba(255,200,61,.35);transition:transform .18s cubic-bezier(.3,1.6,.5,1),background .2s,color .2s,box-shadow .18s}
+.btn.ghost::before{background:linear-gradient(100deg,transparent,rgba(255,200,61,.35),transparent)}
+.btn.ghost:hover{background:var(--y);color:#111;box-shadow:0 8px 0 #a86f00}
+.btn.vivo{animation:respira 2.8s ease-in-out infinite}
+.btn.vivo:hover{animation:none}
+@keyframes brilho{0%,55%{left:-60%}85%,100%{left:120%}}
+@keyframes respira{0%,100%{transform:none}50%{transform:scale(1.035)}}
+.tk{transform:rotate(var(--rot,0deg));transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.tk:nth-child(1){--rot:-2deg}.tk:nth-child(2){--rot:1.5deg}.tk:nth-child(3){--rot:-1deg}.tk:nth-child(4){--rot:2deg}
+.tk:hover{transform:rotate(0) translateY(-6px)}
+.phone{box-shadow:12px 14px 0 rgba(255,200,61,.18),0 30px 70px rgba(0,0,0,.55)}
+.plan.rec{box-shadow:8px 10px 0 rgba(255,200,61,.22)}
+.mk{background:linear-gradient(transparent 58%,rgba(255,200,61,.45) 58%,rgba(255,200,61,.45) 90%,transparent 90%);padding:0 2px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.rv.vis{opacity:1;transform:none}
+/* selo FESN */
+.fesn{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:7px 14px 7px 8px;border:1px dashed rgba(255,200,61,.55);border-radius:10px;color:var(--ink);font-size:14px;font-weight:600;background:rgba(255,200,61,.06)}
+.fesn i{flex:none;display:grid;place-items:center;height:26px;padding:0 6px;border-radius:6px;background:var(--y);color:#111;font:400 12px Anton,sans-serif;font-style:normal;letter-spacing:.3px}
+.quem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.quem .box{padding:20px}.quem .box p{color:var(--mut);font-size:15px;margin-top:4px}
+.quem .box.f{border-color:var(--y);background:rgba(255,200,61,.07)}
+.quem .box h3{font-size:18px}
+@media(max-width:760px){.quem{grid-template-columns:minmax(0,1fr)}}
+/* preço de/por */
+.de{display:block;font:600 16px Inter,sans-serif;color:var(--mut);letter-spacing:0;margin-bottom:2px}
+.de s{color:var(--r);text-decoration-thickness:2px}
+.pp .de{margin-top:4px}
+.off{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding:6px 14px 6px 6px;border-radius:14px;background:rgba(255,77,77,.12);font-weight:700;font-size:15px}
+.off b{background:var(--r);color:#fff;border-radius:999px;padding:4px 10px;font-size:13px;letter-spacing:.3px}
+.off s{color:var(--mut)}
+.bar .p s{font:600 13px Inter,sans-serif;color:var(--mut);margin-right:6px}
+.cf s{display:block;color:var(--mut);font-size:13px;font-weight:500}
+.up .pr s{color:var(--mut)}
+/* ===== quiz de entrada em tela cheia ===== */
+body.gated{overflow:hidden}
+body.gated>header,body.gated>section,body.gated>footer,body.gated>.bar{visibility:hidden}
+.qz{z-index:30;padding:0;background:#05070f;align-items:stretch;overflow:hidden}
+.qz::before{content:"";position:absolute;left:50%;top:-30%;width:160vmax;height:160vmax;margin-left:-80vmax;background:conic-gradient(from 160deg at 50% 0,transparent 0deg,rgba(255,200,61,.13) 12deg,transparent 26deg,transparent 40deg,rgba(120,150,255,.10) 50deg,transparent 62deg);animation:projetor 9s ease-in-out infinite alternate;pointer-events:none}
+.qz::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 110%,rgba(255,77,77,.16),transparent 70%);pointer-events:none}
+@keyframes projetor{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+.qz .card{overflow-x:hidden;position:relative;z-index:1;max-width:560px;width:100%;margin:0 auto;max-height:none;height:100dvh;overflow-y:auto;background:none;border:0;border-radius:0;padding:max(20px,env(safe-area-inset-top)) 20px 32px;display:flex;flex-direction:column}
+.qz.on .card{animation:entra .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes entra{from{opacity:0;transform:translateY(24px)}}
+.qz.gate .x{display:none}
+.qhead{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;color:var(--mut)}
+.qhead svg{width:44px;height:44px;animation:pula 2.4s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes pula{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) translateY(-4px)}}
+.qhead small{display:block;font-weight:500;font-size:12px;color:var(--mut);opacity:.85}
+.qbar{display:flex;gap:6px;margin:20px 0 6px}
+.qbar i{flex:1;height:8px;border-radius:3px;background:rgba(255,255,255,.1);position:relative;overflow:hidden}
+.qbar i::after{content:"";position:absolute;inset:0;background:var(--y);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.qbar i.f::after{transform:none}
+.qz #qz-c{flex:1}
+.qz .pg{margin-top:18px;color:var(--y)}
+.qz h3:focus{outline:none}
+.qz h3{font:400 clamp(30px,7vw,40px)/1.05 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.3px;margin:0}
+.qz .intro{color:var(--mut);margin-top:10px;font-size:16px}
+.qz .op{position:relative;display:flex;align-items:center;gap:12px;padding:14px 16px 14px 12px;border-radius:14px;border:2px solid rgba(255,255,255,.1);background:#0d1328;font-weight:600;transition:transform .2s cubic-bezier(.3,1.6,.5,1),border-color .2s,background .2s;opacity:0;animation:sobe .45s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*55ms + 80ms)}
+.qz .op .l{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:rgba(255,200,61,.14);color:var(--y);font:400 16px Anton,sans-serif;transition:background .2s,color .2s}
+.qz .op:hover{transform:translateX(4px);border-color:var(--y);background:#121a33}
+.qz .op:active{transform:scale(.98)}
+.qz .op.sel{border-color:var(--y);background:var(--y);color:#111;animation:none;opacity:1}
+.qz .op.sel .l{background:#111;color:var(--y)}
+@keyframes sobe{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.qz .sai{animation:sai .28s ease-in forwards}
+@keyframes sai{to{opacity:0;transform:translateX(-30px)}}
+.qz .res{animation:sobe .5s cubic-bezier(.2,.8,.2,1)}
+.carimbo{display:inline-block;margin:22px 0 14px;padding:8px 16px;border:4px solid var(--g);border-radius:10px;color:var(--g);font:400 34px/1 Anton,sans-serif;letter-spacing:2px;transform:rotate(-7deg);animation:carimba .55s cubic-bezier(.2,1.8,.4,1) both .15s}
+.carimbo.n{border-color:var(--y);color:var(--y)}
+@keyframes carimba{from{opacity:0;transform:rotate(-7deg) scale(2.4)}to{opacity:1;transform:rotate(-7deg) scale(1)}}
+.qz .tip{margin-top:10px;font-size:16px}
+.qz .btn{margin-top:24px;min-height:64px;font-size:22px;width:100%;white-space:normal;text-align:center;line-height:1.1;padding:10px 18px}
+.qz .pular{display:block;margin:6px auto 0;color:var(--mut);text-decoration:underline;background:none;border:0;font:15px Inter,system-ui,sans-serif;cursor:pointer;min-height:44px}
+.qz .qfoot{margin-top:22px;color:var(--mut);font-size:12px;text-align:center;opacity:.8}
+.cf-p{position:fixed;top:-20px;width:12px;height:7px;border-radius:2px;z-index:40;pointer-events:none;animation:cai linear forwards}
+@keyframes cai{to{transform:translateY(110vh) rotate(var(--r))}}
+.qz.sumindo{animation:cortina .7s cubic-bezier(.7,0,.3,1) forwards}
+@keyframes cortina{to{clip-path:inset(0 0 100% 0)}}
+.qz{clip-path:inset(0 0 0 0)}
+body.revela>header .hgrid>*{animation:sobe .7s cubic-bezier(.2,.8,.2,1) both}
+body.revela>header .hgrid>*:nth-child(2){animation-delay:.12s}
+@media(prefers-reduced-motion:reduce){.btn::before,.btn.vivo,.qz::before,.qhead svg{animation:none}.qz .op,.qz .res,.carimbo,.qz.on .card{animation:none;opacity:1}.qz.sumindo{animation:none}.rv{opacity:1;transform:none;transition:none}.tk{transition:none}.cf-p{display:none}}
 </style>
 </head>
 <body>
+<script>try{if(!localStorage.getItem('pm_quiz'))document.body.classList.add('gated');}catch(e){document.body.classList.add('gated');}</script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2120257578689883&ev=PageView&noscript=1"></noscript>
 
 <header class="band hero">
@@ -209,11 +301,13 @@ footer p+p{margin-top:8px}
   <div class="top"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M30 50h140a12 12 0 0 1 12 12v26a14 14 0 0 0 0 28v26a12 12 0 0 1-12 12H30a12 12 0 0 1-12-12v-26a14 14 0 0 0 0-28V62a12 12 0 0 1 12-12z" fill="#FFC83D"/><ellipse cx="70" cy="92" rx="11" ry="14" fill="#111"/><ellipse cx="108" cy="92" rx="11" ry="14" fill="#111"/><path d="M66 120 Q89 146 112 120" stroke="#111" stroke-width="7" fill="none" stroke-linecap="round"/></svg>Meia-entrada estudante</div>
   <div class="hgrid">
    <div class="txt">
-    <h1>Carteirinha de estudante por R$ 39,90</h1>
+    <h1>Carteirinha de estudante por <span class="mk">R$ 39,90</span></h1>
+    <p class="off"><b>PROMOÇÃO</b><span>de <s>R$ 59,90</s> por R$ 39,90</span></p>
     <p class="lead">A carteirinha digital fica no app do seu celular e costuma ficar pronta no mesmo dia. Com ela, o ingresso de cinema de R$ 40 sai por R$ 20.</p>
     <div class="cta">
-     <a class="btn" href="#planos">QUERO A MINHA POR R$ 39,90</a>
-     <p class="small">Digital por R$ 39,90, à vista ou em até 7x. Válida até 31/03/2027. Garantia de 7 dias.</p>
+     <a class="btn vivo" href="#planos">QUERO A MINHA POR R$ 39,90</a>
+     <p class="small">Digital de R$ 59,90 por R$ 39,90, à vista ou em até 7x. Válida até 31/03/2027. Garantia de 7 dias.</p>
+     <span class="fesn"><i>FESN</i>Emitida pela FESN, Federação dos Estudantes Nacional</span>
     </div>
    </div>
    <div class="vid">
@@ -248,9 +342,9 @@ footer p+p{margin-top:8px}
  <div class="w">
   <h2>Como fazer o pedido</h2>
   <div class="steps">
-   <div class="step"><span class="k">PASSO 1</span><h3>Escolha e pague</h3><p>No Pix ou no cartão. Se quiser o cartão físico em casa, dá para levar junto antes de pagar.</p></div>
-   <div class="step"><span class="k">PASSO 2</span><h3>Mande os documentos</h3><p>Pelo celular mesmo: foto de rosto, RG ou CNH, CPF e comprovante de matrícula. A resposta chega por e-mail em até 24 horas.</p></div>
-   <div class="step"><span class="k">PASSO 3</span><h3>Receba</h3><p>A digital aparece no app, quase sempre no mesmo dia se você mandou tudo em horário comercial. Se você escolheu a Física + Digital, o cartão chega pelo correio em até 30 dias úteis, sem custo de frete.</p></div>
+   <div class="step"><span class="k">PASSO 1</span><h3>Escolha e pague</h3><p>No Pix ou no cartão, pelo checkout da Ticto. Se quiser o cartão físico em casa, dá para levar junto antes de pagar.</p></div>
+   <div class="step"><span class="k">PASSO 2</span><h3>Mande os documentos</h3><p>Pelo celular mesmo: foto de rosto, RG ou CNH, CPF e comprovante de matrícula. Quem confere é a própria FESN, e a resposta chega por e-mail em até 24 horas.</p></div>
+   <div class="step"><span class="k">PASSO 3</span><h3>Receba</h3><p>A FESN libera a digital no app DNE FESN, quase sempre no mesmo dia se você mandou tudo em horário comercial. Se você escolheu a Física + Digital, a FESN manda o cartão pelo correio em até 30 dias úteis, sem custo de frete.</p></div>
   </div>
  </div>
 </section>
@@ -266,13 +360,13 @@ footer p+p{margin-top:8px}
 <section class="band" id="planos">
  <div class="w">
   <h2 class="c">Peça a sua carteirinha</h2>
-  <p class="lead c" style="margin:14px auto 0">As duas dão o mesmo direito à meia-entrada até 31/03/2027. A diferença é o que acontece quando o celular falha.</p>
+  <p class="lead c" style="margin:14px auto 0">As duas dão o mesmo direito à meia-entrada até 31/03/2027. A física é para o dia em que o celular descarrega na fila do cinema.</p>
   <div class="plans">
    <div class="plan">
     <span class="ptag alt2">Só a digital</span>
     <img src="digital.webp" width="506" height="1024" alt="Carteirinha digital no app DNE FESN, no celular">
     <h3>Digital</h3>
-    <div class="pp">R$ 39,90</div>
+    <div class="pp"><span class="de">de <s>R$ 59,90</s> por</span>R$ 39,90</div>
     <p class="pi">à vista, ou em até 7x de R$ 6,52 no cartão</p>
     <ul class="list">
      <li>Fica no app DNE FESN, no seu celular</li>
@@ -283,11 +377,11 @@ footer p+p{margin-top:8px}
     <a class="btn ghost" href="#upgrade" data-upgrade>QUERO SÓ A DIGITAL</a>
    </div>
    <div class="plan rec">
-    <span class="ptag">A escolha mais inteligente</span>
+    <span class="ptag">Vem com o cartão</span>
     <img src="carteirinha.webp" width="895" height="1024" alt="Carteirinha digital no celular e cartão físico da FESN">
     <h3>Física + Digital</h3>
     <p class="pi"><b>Só R$ 26 a mais</b> para ter também o cartão na carteira</p>
-    <div class="pp">R$ 65,90</div>
+    <div class="pp"><span class="de">de <s>R$ 89,90</s> por</span>R$ 65,90</div>
     <p class="pi">à vista, ou em até 12x de R$ 6,81 no cartão</p>
     <ul class="list">
      <li>Cartão físico na sua casa, com frete grátis, em até 30 dias úteis</li>
@@ -306,9 +400,9 @@ footer p+p{margin-top:8px}
    <div class="cr" role="row"><span role="rowheader">Cartão na carteira, entregue em casa</span><span class="x">✗</span><span class="hl">✓ frete grátis</span></div>
    <div class="cr" role="row"><span role="rowheader">Formas de pagamento</span><span>Pix ou cartão</span><span class="hl">Pix, cartão ou boleto</span></div>
    <div class="cr" role="row"><span role="rowheader">Parcelamento</span><span>até 7x</span><span class="hl">até 12x de R$ 6,81</span></div>
-   <div class="cr cf" role="row"><span role="rowheader">Preço</span><span>R$ 39,90</span><span class="hl"><b>R$ 65,90</b><small>só R$ 26 a mais</small></span></div>
+   <div class="cr cf" role="row"><span role="rowheader">Preço</span><span><s>R$ 59,90</s>R$ 39,90</span><span class="hl"><s>R$ 89,90</s><b>R$ 65,90</b><small>só R$ 26 a mais</small></span></div>
   </div>
-  <p class="small c">Imagens de exemplo divulgadas pela FESN. Os dados são fictícios.</p>
+  <p class="small c">Imagens de exemplo divulgadas pela FESN. Os dados são fictícios. Nos dois planos, quem analisa os documentos e emite a carteirinha é a FESN.</p>
  </div>
 </section>
 
@@ -340,6 +434,11 @@ footer p+p{margin-top:8px}
    <p>Quem emite a carteirinha é a <b>FESN, Federação dos Estudantes Nacional</b> (CNPJ 02.538.407/0001-00). O direito à meia vem da Lei federal 12.933/2013.</p>
    <p>Para conferir uma carteirinha, qualquer pessoa pode digitar o código em validade.fesn.org.br. O pagamento passa pela Ticto, e você tem 7 dias para pedir o dinheiro de volta.</p>
   </div>
+  <div class="quem">
+   <div class="box f"><h3>FESN</h3><p>Analisa seus documentos, emite a carteirinha, libera a digital no app DNE FESN e envia o cartão físico.</p></div>
+   <div class="box"><h3>Ticto</h3><p>Recebe o pagamento no Pix, cartão ou boleto e cuida do reembolso em até 7 dias.</p></div>
+   <div class="box"><h3>Esta página</h3><p>Explica como funciona e leva você até o pedido. Não emitimos carteirinha.</p></div>
+  </div>
   <p style="margin-top:30px"><a class="btn" href="#planos">QUERO A MINHA POR R$ 39,90</a></p>
  </div>
 </section>
@@ -368,8 +467,8 @@ footer p+p{margin-top:8px}
  <div class="w">
   <svg class="mascot" viewBox="0 0 200 200" aria-hidden="true"><path d="M30 50h140a12 12 0 0 1 12 12v26a14 14 0 0 0 0 28v26a12 12 0 0 1-12 12H30a12 12 0 0 1-12-12v-26a14 14 0 0 0 0-28V62a12 12 0 0 1 12-12z" fill="#FFC83D"/><line x1="140" y1="58" x2="140" y2="146" stroke="#c7951a" stroke-width="4" stroke-dasharray="8 8"/><ellipse cx="70" cy="92" rx="11" ry="14" fill="#111"/><ellipse cx="108" cy="92" rx="11" ry="14" fill="#111"/><path d="M66 120 Q89 146 112 120" stroke="#111" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
   <h2>Peça a sua carteirinha</h2>
-  <p class="lead" style="margin:16px auto 28px">Digital por R$ 39,90, válida até 31/03/2027. Se desistir em até 7 dias, o dinheiro volta.</p>
-  <a class="btn" href="#planos">QUERO A MINHA POR R$ 39,90</a>
+  <p class="lead" style="margin:16px auto 28px">Digital de R$ 59,90 por R$ 39,90, emitida pela FESN, válida até 31/03/2027. Se desistir em até 7 dias, o dinheiro volta.</p>
+  <a class="btn vivo" href="#planos">QUERO A MINHA POR R$ 39,90</a>
  </div>
 </section>
 
@@ -381,14 +480,14 @@ footer p+p{margin-top:8px}
  </div>
 </footer>
 
-<div class="bar" id="bar" aria-hidden="true"><span class="p">R$ 39,90</span><a class="btn" href="#planos" tabindex="-1">QUERO A MINHA</a></div>
+<div class="bar" id="bar" aria-hidden="true"><span class="p"><s>R$ 59,90</s>R$ 39,90</span><a class="btn" href="#planos" tabindex="-1">QUERO A MINHA</a></div>
 
 <div class="up" id="upgrade" role="dialog" aria-modal="true" aria-labelledby="up-t" hidden>
  <div class="card">
   <button class="x" type="button" aria-label="Fechar" data-fecha>&times;</button>
   <h3 id="up-t">Leve também o cartão físico</h3>
   <p>Por <b>só R$ 26 a mais</b>, você recebe o cartão em casa e continua com a digital no app.</p>
-  <p class="pr">Física + Digital<b>R$ 65,90</b>ou até 12x de R$ 6,81</p>
+  <p class="pr">Física + Digital, de <s>R$ 89,90</s> por<b>R$ 65,90</b>ou até 12x de R$ 6,81</p>
   <ul class="list">
    <li>Cartão na sua casa, com frete grátis</li>
    <li>Serve mesmo com o celular sem bateria</li>
@@ -418,19 +517,23 @@ footer p+p{margin-top:8px}
 <div class="up qz" id="quiz" role="dialog" aria-modal="true" aria-labelledby="qz-t" hidden>
  <div class="card">
   <button class="x" type="button" aria-label="Fechar" data-fecha>&times;</button>
+  <div class="qhead"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M30 50h140a12 12 0 0 1 12 12v26a14 14 0 0 0 0 28v26a12 12 0 0 1-12 12H30a12 12 0 0 1-12-12v-26a14 14 0 0 0 0-28V62a12 12 0 0 1 12-12z" fill="#FFC83D"/><ellipse cx="70" cy="92" rx="11" ry="14" fill="#111"/><ellipse cx="108" cy="92" rx="11" ry="14" fill="#111"/><path d="M66 120 Q89 146 112 120" stroke="#111" stroke-width="7" fill="none" stroke-linecap="round"/></svg><div>Meia-entrada estudante<small>Carteirinha emitida pela FESN</small></div></div>
+  <div class="qbar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div id="qz-c" aria-live="polite"></div>
+  <p class="qfoot">A meia-entrada é garantida pela Lei 12.933/2013. Quem emite a carteirinha é a FESN.</p>
  </div>
 </div>
 
 <script>
-// quiz: confere se a pessoa é estudante antes do checkout (uma vez por pessoa)
+// quiz de entrada: a primeira coisa que a pessoa vê. Também abre de novo antes do checkout para quem pulou.
 {
 // Link para quem ainda não é estudante se matricular (troque pelo seu link de afiliado quando tiver).
 const LINK_MATRICULA='https://querobolsa.com.br/';
-const md=document.getElementById('quiz'),cx=document.getElementById('qz-c');
+const md=document.getElementById('quiz'),cx=document.getElementById('qz-c'),barras=[...md.querySelectorAll('.qbar i')];
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){}};
 const ev=(r)=>{if(window.fbq)fbq('trackCustom','Quiz',{resultado:r});};
-let alvo=null,volta=null,passa=false,dicas=[],hist=[];
+const calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let alvo=null,volta=null,passa=false,dicas=[],hist=[],portao=false,ocupado=false;
 // cada opção: [texto, próximo passo]. Números = próxima pergunta; texto = resultado.
 const P=[
  {t:'Qual é a sua situação hoje?',o:[
@@ -461,29 +564,45 @@ const NAO={
  livre:['Esse curso não dá direito à meia','Cursinhos, idiomas, informática e cursos livres ficam de fora. A lei vale para educação básica, técnica e superior.']
 };
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const foco=()=>setTimeout(()=>{const f=cx.querySelector('.btn,.op,button');if(f)f.focus();},30);
-const pergunta=i=>{const q=P[i];
- cx.innerHTML=`<p class="pg">PERGUNTA ${i+1} DE ${P.length}</p><h3 id="qz-t">${esc(q.t)}</h3><div class="ops">${q.o.map(([l],k)=>`<button class="op" type="button" data-k="${k}">${esc(l)}</button>`).join('')}</div>${hist.length?'<button class="vt" type="button" data-volta>Voltar</button>':''}`;
- cx.querySelectorAll('.op').forEach(b=>b.addEventListener('click',()=>{hist.push([i,dicas.slice()]);ir(q.o[+b.dataset.k][1]);}));
- const vb=cx.querySelector('[data-volta]');if(vb)vb.addEventListener('click',()=>{const [j,d]=hist.pop();dicas=d;pergunta(j);});foco();};
+const foco=()=>setTimeout(()=>{const f=cx.querySelector('h3[tabindex],.btn,.op,button');if(f)f.focus({preventScroll:true});},30);
+const prog=n=>barras.forEach((b,k)=>b.classList.toggle('f',k<n));
+const troca=(fn)=>{if(calmo)return fn();const w=cx.firstElementChild;if(w)w.classList.add('sai');setTimeout(fn,260);};
+const pergunta=i=>{const q=P[i];ocupado=false;prog(i);md.querySelector('.card').scrollTop=0;
+ const intro=i===0&&portao?'<p class="intro">Antes de mostrar os preços, 4 perguntas rápidas para ver se você tem direito à meia-entrada. Leva uns 20 segundos.</p>':'';
+ const L='ABCDEFGHIJ';
+ cx.innerHTML=`<div>${intro}<p class="pg">PERGUNTA ${i+1} DE ${P.length}</p><h3 id="qz-t" tabindex="-1">${esc(q.t)}</h3><div class="ops">${q.o.map(([l],k)=>`<button class="op" type="button" data-k="${k}" style="--i:${k}"><span class="l" aria-hidden="true">${L[k]}</span>${esc(l)}</button>`).join('')}</div>${hist.length?'<button class="vt" type="button" data-volta>Voltar</button>':''}</div>`;
+ cx.querySelectorAll('.op').forEach(b=>b.addEventListener('click',()=>{if(ocupado)return;ocupado=true;b.classList.add('sel');hist.push([i,dicas.slice()]);
+  setTimeout(()=>troca(()=>ir(q.o[+b.dataset.k][1])),calmo?0:200);}));
+ const vb=cx.querySelector('[data-volta]');if(vb)vb.addEventListener('click',()=>{const [j,d]=hist.pop();dicas=d;troca(()=>pergunta(j));});foco();};
 const ir=d=>{
  if(typeof d==='number')return pergunta(d);
  const [alvoP,dica]=String(d).split('+');if(dica)dicas.push(dica);
  if(/^\d+$/.test(alvoP))return pergunta(+alvoP);
  const r=alvoP.slice(1);if(r==='ok')return aprovado();naoEstuda(r);};
-const botaoSegue=()=>alvo?'<button class="btn" type="button" data-segue>CONTINUAR PARA O PEDIDO</button>':'<a class="btn" href="#planos" data-segue>VER OS PLANOS</a>';
-const aprovado=()=>{ls('pm_quiz','ok');ev(dicas.length?'estudante_'+dicas.join('_'):'estudante');
+const confete=()=>{if(calmo)return;const C=['#FFC83D','#33d17a','#ff4d4d','#f3f4fa','#7b96ff'];
+ for(let k=0;k<70;k++){const s=document.createElement('i');s.className='cf-p';s.style.left=Math.random()*100+'vw';s.style.background=C[k%C.length];
+  s.style.setProperty('--r',(Math.random()*900-450)+'deg');s.style.animationDuration=(1.6+Math.random()*1.6)+'s';s.style.animationDelay=(Math.random()*.4)+'s';
+  document.body.appendChild(s);setTimeout(()=>s.remove(),3800);}};
+const botaoSegue=()=>alvo?'<button class="btn" type="button" data-segue>CONTINUAR PARA O PEDIDO</button>':portao?'<button class="btn vivo" type="button" data-segue>VER O PREÇO COM DESCONTO</button>':'<a class="btn" href="#planos" data-segue>VER OS PLANOS</a>';
+const aprovado=()=>{ls('pm_quiz','ok');prog(P.length);ev(dicas.length?'estudante_'+dicas.join('_'):'estudante');
  const tips=dicas.map(k=>`<p class="tip">• ${TIP[k]}</p>`).join('');
- cx.innerHTML=`<div class="ic s">✓</div><h3 id="qz-t">Você tem direito à meia-entrada</h3>${tips||'<p class="tip">No pedido você manda o comprovante de matrícula, RG ou CNH, CPF e uma foto de rosto, tudo pelo celular.</p>'}${tips?'<p class="tip">Você pode pagar agora e mandar os documentos quando estiverem prontos.</p>':''}${botaoSegue()}`;
- const b=cx.querySelector('[data-segue]');if(b)b.addEventListener('click',segue);foco();};
-const naoEstuda=r=>{ev('nao_'+r);const [t,x]=NAO[r]||NAO.nao;
+ cx.innerHTML=`<div class="res"><span class="carimbo">APROVADO</span><h3 id="qz-t">Você tem direito à meia-entrada</h3>${tips||'<p class="tip">No pedido você manda o comprovante de matrícula, RG ou CNH, CPF e uma foto de rosto, tudo pelo celular. Quem analisa é a FESN.</p>'}${tips?'<p class="tip">Você pode pagar agora e mandar os documentos quando estiverem prontos.</p>':''}${botaoSegue()}</div>`;
+ const b=cx.querySelector('[data-segue]');if(b)b.addEventListener('click',segue);confete();foco();};
+const naoEstuda=r=>{ev('nao_'+r);prog(P.length);if(ls('pm_quiz')!=='ok')ls('pm_quiz','nao');const [t,x]=NAO[r]||NAO.nao;
  const bt=LINK_MATRICULA?`<a class="btn" href="${esc(LINK_MATRICULA)}" target="_blank" rel="noopener" data-matricula>QUERO ME MATRICULAR</a><p class="tip" style="margin-top:12px">Veja cursos com bolsa, de faculdade, técnico e EAD. Depois de matriculado, volte aqui e peça sua carteirinha.</p>`:'<p class="tip">Depois de se matricular, volte aqui e peça a sua carteirinha.</p>';
- cx.innerHTML=`<div class="ic n">!</div><h3 id="qz-t">${esc(t)}</h3><p class="tip">${esc(x)}</p>${bt}<button class="vt" type="button" data-refaz>Refazer o teste</button>`;
+ cx.innerHTML=`<div class="res"><span class="carimbo n">AINDA NÃO</span><h3 id="qz-t">${esc(t)}</h3><p class="tip">${esc(x)}</p>${bt}<button class="vt" type="button" data-refaz>Refazer o teste</button>${portao?'<button class="pular" type="button" data-pular>Ver a página mesmo assim</button>':''}</div>`;
  const m=cx.querySelector('[data-matricula]');if(m)m.addEventListener('click',()=>ev('clicou_matricula'));
- cx.querySelector('[data-refaz]').addEventListener('click',()=>{dicas=[];hist=[];pergunta(0);});foco();};
-const trap=e=>{if(e.key==='Escape')fecha();if(e.key==='Tab'){const f=[...md.querySelectorAll('a,button')],p=f[0],u=f[f.length-1];if(e.shiftKey&&document.activeElement===p){e.preventDefault();u.focus();}else if(!e.shiftKey&&document.activeElement===u){e.preventDefault();p.focus();}}};
-const abre=a=>{alvo=a||null;volta=document.activeElement;dicas=[];hist=[];md.hidden=false;md.classList.add('on');document.addEventListener('keydown',trap);pergunta(0);ev('abriu');};
-const fecha=()=>{md.classList.remove('on');md.hidden=true;document.removeEventListener('keydown',trap);if(volta&&volta.focus)volta.focus();};
+ const pl=cx.querySelector('[data-pular]');if(pl)pl.addEventListener('click',()=>{ev('pulou_para_pagina');fecha();});
+ cx.querySelector('[data-refaz]').addEventListener('click',()=>{dicas=[];hist=[];troca(()=>pergunta(0));});foco();};
+const trap=e=>{if(e.key==='Escape'&&!portao)fecha();if(e.key==='Tab'){const f=[...md.querySelectorAll('a,button')].filter(x=>x.offsetParent),p=f[0],u=f[f.length-1];if(e.shiftKey&&document.activeElement===p){e.preventDefault();u.focus();}else if(!e.shiftKey&&document.activeElement===u){e.preventDefault();p.focus();}}};
+const abre=(a,gate)=>{portao=!!gate;alvo=a||null;volta=document.activeElement;dicas=[];hist=[];md.classList.toggle('gate',portao);md.classList.remove('sumindo');md.hidden=false;md.classList.add('on');document.body.style.overflow='hidden';document.addEventListener('keydown',trap);pergunta(0);ev(portao?'abriu_entrada':'abriu');};
+const fecha=()=>{document.removeEventListener('keydown',trap);
+ const fim=()=>{md.classList.remove('on','sumindo');md.hidden=true;document.body.style.overflow='';
+  if(document.body.classList.contains('gated')){document.body.classList.remove('gated');document.body.classList.add('revela');window.scrollTo(0,0);
+   const v=document.getElementById('vsl');if(v&&v.muted){try{v.currentTime=0;}catch(x){}const r=v.play();if(r&&r.catch)r.catch(()=>{});}
+   const h=document.querySelector('.hero .btn');if(h)h.focus({preventScroll:true});}
+  else if(volta&&volta.focus)volta.focus();portao=false;};
+ if(portao&&!calmo){md.classList.add('sumindo');setTimeout(fim,700);}else fim();};
 const segue=e=>{const a=alvo;fecha();if(a){e.preventDefault();passa=true;a.click();passa=false;}};
 document.addEventListener('click',e=>{
  const a=e.target.closest&&e.target.closest('a[href*="payment.ticto.app"],[data-upgrade]');
@@ -491,9 +610,14 @@ document.addEventListener('click',e=>{
  e.preventDefault();e.stopImmediatePropagation();abre(a);
 },true);
 document.querySelectorAll('[data-quiz]').forEach(b=>b.addEventListener('click',()=>abre(null)));
-if(location.hash==='#teste')setTimeout(()=>abre(null),400);
 md.querySelector('[data-fecha]').addEventListener('click',fecha);
-md.addEventListener('click',e=>{if(e.target===md)fecha();});
+md.addEventListener('click',e=>{if(e.target===md&&!portao)fecha();});
+// entrada: quem ainda não fez o teste começa por ele
+if(document.body.classList.contains('gated'))abre(null,true);
+else if(location.hash==='#teste')setTimeout(()=>abre(null),400);
+// entrada suave dos blocos ao rolar
+if('IntersectionObserver' in window&&!calmo){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vis');io.unobserve(x.target);}}),{rootMargin:'0px 0px -8% 0px'});
+ document.querySelectorAll('section .step,section .plan,section .box,section .cmp,section h2').forEach(el=>{el.classList.add('rv');io.observe(el);});}
 }
 </script>
 
@@ -557,7 +681,7 @@ document.getElementById('tix').innerHTML=T.map(([k,n,v])=>`<div class="tk"><svg 
 const R=[['Cinema, 12 vezes',240],['Um show',60],['Um jogo',30]];
 document.getElementById('rows').innerHTML='<h3>Economia no ano</h3>'+R.map(([l,v])=>`<div><span>${l}</span><span>+ ${brl(v)}</span></div>`).join('')+`<div><span>Total</span><span class="y">${brl(330)}</span></div>`;
 const F=[
- ['Quanto custa?','A Digital custa R$ 39,90 à vista, ou até 7x de R$ 6,52 no cartão. A Física + Digital custa R$ 65,90 à vista, ou até 12x de R$ 6,81. O parcelamento tem juros de 3,49% ao mês.'],
+ ['Quanto custa?','Os preços estão em promoção. A Digital sai de R$ 59,90 por R$ 39,90 à vista, ou até 7x de R$ 6,52 no cartão. A Física + Digital sai de R$ 89,90 por R$ 65,90 à vista, ou até 12x de R$ 6,81. O parcelamento tem juros de 3,49% ao mês.'],
  ['Qual a diferença entre as duas?','O direito à meia é o mesmo. A Digital fica só no app do celular. A Física + Digital traz também o cartão impresso, enviado para sua casa sem frete, e a versão digital vem junto.'],
  ['Quanto tempo demora?','A análise dos documentos leva até 24 horas. A versão digital costuma sair no mesmo dia, em horário comercial. O cartão físico chega em até 30 dias úteis.'],
  ['Até quando vale?','Até 31/03/2027, como manda a lei.'],
@@ -566,7 +690,7 @@ const F=[
  ['Quais documentos preciso enviar?','Comprovante de matrícula atual, RG ou CNH, CPF e uma foto de rosto sem boné, chapéu ou óculos escuros.'],
  ['E se meus documentos forem recusados?','A resposta chega por e-mail e você pode mandar de novo. Se preferir, peça o reembolso em até 7 dias da compra.'],
  ['Preciso mostrar a física?','Não. A digital tem QR Code e assinatura digital. Quem escolheu a Física + Digital pode usar o cartão quando o celular está sem bateria.'],
- ['Quem emite a carteirinha?','A FESN. Esta página é de um parceiro de divulgação, e a compra é feita no checkout oficial do produto.'],['Vale para quem só se inscreveu em curso online grátis?','Não recomendamos. A lei fala de matrícula na educação básica ou superior, e cursos livres não dão direito. Quem pede assim pode ter a meia recusada na bilheteria.']
+ ['Quem emite a carteirinha?','A FESN, Federação dos Estudantes Nacional. É ela que analisa os documentos, emite a carteirinha, libera o app e envia o cartão. Esta página é de um parceiro de divulgação, e a compra é feita no checkout oficial do produto.'],['Vale para quem só se inscreveu em curso online grátis?','Não recomendamos. A lei fala de matrícula na educação básica ou superior, e cursos livres não dão direito. Quem pede assim pode ter a meia recusada na bilheteria.']
 ];
 document.getElementById('faqs').innerHTML=F.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 // repassa UTMs e parâmetros de rastreio da URL para o checkout
